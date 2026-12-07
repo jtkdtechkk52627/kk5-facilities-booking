@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F6F5F0">
-  <title>*kk5 — Facility Booking Portal · Kolej Kediaman Kelima</title>
+  <title>Facility Booking Portal · Kolej Kediaman Kelima</title>
   <style>
     :root {
       --bg: #F6F5F0;          /* Warm architectural alabaster */
@@ -685,6 +685,20 @@
       font-family: var(--font-mono);
       color: var(--muted);
     }
+    .facility-pic {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--black);
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: var(--r-sm);
+    }
+    .facility-pic strong {
+      color: var(--muted);
+      font-weight: 700;
+    }
     .facility-notice {
       margin-top: 10px;
       font-size: 12px;
@@ -772,6 +786,12 @@
       margin: 6px 0 0;
       color: rgba(255, 255, 255, 0.78);
       font-size: 14px;
+    }
+    .facility-header-pic {
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      font-weight: 600;
     }
     .facility-header-badge {
       padding: 7px 14px;
@@ -1547,6 +1567,7 @@
           <div>
             <h2 id="selectedFacilityName">Venue</h2>
             <p id="selectedFacilityHours">Operating hours</p>
+            <div id="selectedFacilityPic" class="facility-header-pic"></div>
           </div>
           <span class="facility-header-badge" id="selectedFacilityLeadBadge">2+ days ahead</span>
         </div>
@@ -1705,6 +1726,82 @@
     const SLOT_INTERVAL = 30;
     const DEFAULT_MAX_HOURS_PER_DAY = 3;
 
+    const JKP_PIC_CONTACTS = {
+      "sukrea": { jkp: "Sukrea", name: "Azirah", phone: "011 6224 1570" },
+      "kreatif": { jkp: "Kreatif", name: "Yaya", phone: "016 682 2626" },
+      "adin": { jkp: "Adin", name: "Ziqeel", phone: "013 559 4498" },
+      "kep": { jkp: "Kep", name: "Danish", phone: "011 1020 2332" },
+      "ttk": { jkp: "TTK", name: "Adam", phone: "018 361 0145" },
+      "mt": { jkp: "Majlis Tertinggi", name: "Ximaz", phone: "011 1149 5801" },
+      "majlis tertinggi": { jkp: "Majlis Tertinggi", name: "Ximaz", phone: "011 1149 5801" }
+    };
+
+    const FACILITY_JKP_FALLBACKS = {
+      "Gelanggang Futsal": "Sukrea",
+      "Gelanggang Bola Keranjang": "Sukrea",
+      "Gelanggang Bola Jaring": "Sukrea",
+      "Gelanggang Bola Baling": "Sukrea",
+      "Gelanggang Bola Tampar (Bawah)": "Sukrea",
+      "Gelanggang Bola Tampar (Atas)": "Sukrea",
+      "Gelanggang Pickleball 1": "Sukrea",
+      "Gelanggang Pickleball 2": "Sukrea",
+      "Gelanggang Skuasy": "Sukrea",
+      "Gelanggang Takraw/Badminton 1": "Sukrea",
+      "Gelanggang Takraw/Badminton 2": "Sukrea",
+      "Gelanggang Takraw/Badminton 3": "Sukrea",
+      "Gym": "Sukrea",
+      "Bilik Band": "Kreatif",
+      "Bilik Gerakan B": "Adin",
+      "Bilik Gerakan C": "Adin",
+      "Bilik Gerakan E": "Adin",
+      "Surau": "Kep",
+      "Bilik Kaca": "TTK",
+      "Ruang Cermin": "TTK",
+      "Ruang RNI (Kiri)": "TTK",
+      "Ballroom": "TTK",
+      "Mayangsari 1": "TTK",
+      "Mayangsari 2": "TTK",
+      "Cenderasuri": "TTK",
+      "Bilik JTK": "Majlis Tertinggi"
+    };
+
+    function resolveFacilityPic(facilityObj) {
+      const rawJkp = String((facilityObj && facilityObj.jkp) || "").trim();
+      const name = String((facilityObj && facilityObj.facility) || "").trim();
+      const fallbackKey = Object.keys(FACILITY_JKP_FALLBACKS).find(k => k.toLowerCase() === name.toLowerCase());
+      const effectiveJkp = rawJkp || (fallbackKey ? FACILITY_JKP_FALLBACKS[fallbackKey] : "");
+      const key = effectiveJkp.toLowerCase();
+      const contact = JKP_PIC_CONTACTS[key];
+
+      const picName = String((facilityObj && facilityObj.picName) || (contact && contact.name) || "").trim();
+      const picPhone = String((facilityObj && facilityObj.picPhone) || (contact && contact.phone) || "").trim();
+      const jkpLabel = (contact && contact.jkp) || effectiveJkp;
+
+      let display = "";
+      if (picName && picPhone) {
+        display = jkpLabel ? `${jkpLabel} · ${picName} (${picPhone})` : `${picName} (${picPhone})`;
+      } else if (picName || picPhone) {
+        display = jkpLabel ? `${jkpLabel} · ${picName || picPhone}` : (picName || picPhone);
+      } else if (jkpLabel) {
+        display = `${jkpLabel} · KK5 Office`;
+      }
+
+      return {
+        jkp: jkpLabel,
+        picName,
+        picPhone,
+        display
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     const FACILITY_CATEGORY_OVERRIDES = {
       "Gym": "sports"
     };
@@ -1774,6 +1871,7 @@
     const facilityLoading = document.getElementById("facilityLoading");
     const selectedFacilityName = document.getElementById("selectedFacilityName");
     const selectedFacilityHours = document.getElementById("selectedFacilityHours");
+    const selectedFacilityPic = document.getElementById("selectedFacilityPic");
     const selectedFacilityLeadBadge = document.getElementById("selectedFacilityLeadBadge");
 
     const startDate = document.getElementById("startDate");
@@ -2087,6 +2185,8 @@
           facilities = result.data.map(item => ({
             facility: item.name,
             jkp: item.jkp || "",
+            picName: item.picName || "",
+            picPhone: item.picPhone || "",
             category: item.category || "",
             openingTime: item.opening,
             closingTime: item.closing,
@@ -2138,11 +2238,15 @@
         const personalStart = normalizeSheetTime(cells[7]);
         const personalEnd = normalizeSheetTime(cells[8]);
         const personalMaxHours = String(getCellValue(cells[9]) || "").trim();
-        const category = String(getCellValue(cells[10]) || "").trim();
+        const picName = String(getCellValue(cells[10]) || "").trim();
+        const picPhone = String(getCellValue(cells[11]) || "").trim();
+        const category = String(getCellValue(cells[12]) || "").trim();
         if (!facility || facility.toLowerCase() === "facility") return null;
         return {
           facility,
           jkp: "",
+          picName,
+          picPhone,
           category,
           openingTime,
           closingTime,
@@ -2161,6 +2265,7 @@
       const modeRule = getEffectiveModeRestriction(facility);
       const isInactive = facility.status !== "ACTIVE" || modeRule.disabled;
       const cat = getFacilityCategory(facility);
+      const picInfo = resolveFacilityPic(facility);
 
       const card = document.createElement("div");
       card.className = "facility-card" + (isInactive ? " inactive" : "");
@@ -2215,6 +2320,13 @@
       cardContent.appendChild(topMeta);
       cardContent.appendChild(name);
       cardContent.appendChild(hours);
+
+      if (picInfo.display) {
+        const picDiv = document.createElement("div");
+        picDiv.className = "facility-pic";
+        picDiv.innerHTML = `<strong>PIC:</strong> ${escapeHtml(picInfo.display)}`;
+        cardContent.appendChild(picDiv);
+      }
 
       const extraNotice = facility.status === "ACTIVE" && modeRule.disabled && modeRule.reason
         ? modeRule.reason
@@ -2283,13 +2395,17 @@
 
     function triggerFacilityRulesModal(facility) {
       pendingFacility = facility;
+      const picInfo = resolveFacilityPic(facility);
       document.getElementById("rulesFacilityTitle").textContent = facility.facility;
 
       let rulesHtml = facility.rules ? facility.rules : (SPECIFIC_RULES[facility.facility] || DEFAULT_RULES);
+      if (picInfo.display) {
+        rulesHtml += `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">Facility PIC: <strong>${escapeHtml(picInfo.display)}</strong></div>`;
+      }
       if (bookingMode === "college") {
-        rulesHtml += `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">Advance notice: <strong>1 day ahead</strong> · 24h access</div>`;
+        rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>1 day ahead</strong> · 24h access</div>`;
       } else {
-        rulesHtml += `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">Advance notice: <strong>2 days ahead</strong></div>`;
+        rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>2 days ahead</strong></div>`;
       }
       document.getElementById("rulesContentBody").innerHTML = rulesHtml;
 
@@ -2349,7 +2465,9 @@
     function openFacility(facility) {
       selectedFacility = facility;
       const modeRule = getEffectiveModeRestriction(facility);
+      const picInfo = resolveFacilityPic(facility);
       selectedFacilityName.textContent = facility.facility;
+      selectedFacilityPic.textContent = picInfo.display ? `PIC: ${picInfo.display}` : "";
 
       if (bookingMode === "college") {
         selectedFacilityHours.textContent = "Operating window: 00:00 – 24:00";
