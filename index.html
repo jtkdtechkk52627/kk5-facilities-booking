@@ -218,7 +218,7 @@
       flex-direction: column;
     }
 
-    /* CLEAN TITLE HEADER (NO HERO BOX) */
+    /* CLEAN PAGE HEADER (NO HERO BOX) */
     .page-header {
       margin-bottom: 32px;
     }
@@ -806,20 +806,18 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
-      padding: clamp(22px, 3.5vw, 32px);
+      padding: clamp(20px, 3.5vw, 30px);
       box-shadow: var(--shadow-card);
     }
 
     .form-group label {
       display: block;
-      margin-bottom: 8px;
-      font-size: 13px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--black);
     }
     .field-hint {
-      display: block;
-      margin-top: 6px;
       font-size: 12px;
       font-weight: 500;
       color: var(--muted);
@@ -828,18 +826,18 @@
       width: 100%;
       border: 1px solid var(--line-strong);
       border-radius: var(--r-sm);
-      padding: 12px 14px;
+      padding: 11px 13px;
       background: var(--surface-tint);
       color: var(--black);
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
-      -webkit-appearance: none;
-      appearance: none;
     }
-    input, select { height: 50px; }
+    input[type="date"], input[type="time"], select {
+      height: 44px;
+    }
     textarea { resize: vertical; min-height: 104px; }
-    input:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       background: var(--surface);
       border-color: var(--red);
@@ -847,233 +845,289 @@
     }
     input:disabled, textarea:disabled { background: var(--surface-alt); color: var(--muted); }
 
-    /* REDESIGNED SCHEDULE BUILDER */
-    .builder-card {
+    /* INTUITIVE ADD-DATE BAR & DAY CARDS */
+    .add-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
       background: var(--surface-tint);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .builder-top-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
+    .add-bar-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
     }
-    .builder-top-row .form-group label {
-      margin-bottom: 6px;
+    .add-bar-field {
+      flex: 1;
+      min-width: 145px;
     }
-    .builder-top-row input {
-      background: var(--surface);
-      height: 46px;
-      font-size: 14px;
+    .add-bar-field label {
+      font-size: 11.5px;
+      margin-bottom: 4px;
     }
-    .add-date-btn {
-      height: 46px;
-      padding: 0 18px;
+    .add-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-add {
+      height: 44px;
+      padding: 0 16px;
       border: none;
       border-radius: var(--r-sm);
       background: var(--black);
-      color: var(--surface);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s, transform 0.12s;
+      transition: background-color 0.15s;
     }
-    .add-date-btn:hover {
-      background: var(--red);
-    }
-    .add-date-btn:active {
-      transform: scale(0.98);
-    }
-    .preset-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-    .preset-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--subtle);
-      margin-right: 2px;
-    }
-    .preset-chip {
+    .btn-add:hover { background: var(--red); }
+
+    .btn-ghost-sm {
+      height: 44px;
+      padding: 0 14px;
       border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
       background: var(--surface);
       color: var(--black);
-      border-radius: var(--r-pill);
-      padding: 5px 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+      white-space: nowrap;
+      transition: border-color 0.15s, color 0.15s;
     }
-    .preset-chip:hover {
-      border-color: var(--black);
-      background: var(--black);
-      color: var(--surface);
+    .btn-ghost-sm:hover:not(:disabled) {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .btn-ghost-sm:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
-    .schedule-list-header {
+    .schedule-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 22px 0 12px;
+      margin-bottom: 12px;
     }
-    .schedule-list-header h3 {
+    .schedule-toolbar h3 {
       font-size: 15px;
       font-weight: 700;
     }
-    .copy-all-btn {
-      border: 1px solid var(--line-strong);
-      background: var(--surface-tint);
-      color: var(--black);
-      border-radius: var(--r-pill);
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .copy-all-btn:hover:not(:disabled) {
-      border-color: var(--red);
-      color: var(--red);
-    }
-    .copy-all-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .schedule-entries {
+    .day-cards {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .schedule-row-card {
+    .day-card {
       background: var(--surface);
       border: 1px solid var(--line-strong);
       border-radius: var(--r-md);
       padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
     }
-    .schedule-row-card.has-error {
+    .day-card.invalid {
       border-color: var(--red);
-      background: #FFFDFC;
+      background: #FFFCFC;
     }
-    .schedule-row-main {
-      display: grid;
-      grid-template-columns: minmax(150px, 1.2fr) 1fr 1fr auto auto;
-      gap: 10px;
+    .day-card-top {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .schedule-date-badge {
-      font-size: 13.5px;
+    .day-heading-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .day-card-title {
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--black);
     }
-    .schedule-date-sub {
-      display: block;
+    .day-card-iso {
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px;
       color: var(--muted);
     }
-    .schedule-row-card input[type="time"] {
-      height: 40px;
-      padding: 6px 10px;
-      font-size: 14px;
-      font-family: var(--font-mono);
-      background: var(--surface-tint);
+    .day-card-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .row-duration-pill {
+    .day-dur-badge {
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: var(--r-pill);
       background: var(--surface-alt);
       color: var(--black);
-      white-space: nowrap;
-      text-align: center;
     }
-    .row-remove-btn {
+    .day-remove-btn {
       border: 1px solid var(--line);
       background: var(--surface-tint);
       color: var(--muted);
       border-radius: var(--r-pill);
-      height: 36px;
-      padding: 0 12px;
+      height: 30px;
+      padding: 0 11px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
     }
-    .row-remove-btn:hover {
+    .day-remove-btn:hover {
       background: var(--red-soft);
       border-color: var(--red-border);
       color: var(--red);
     }
-    .row-error-text {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--red);
+
+    .time-pick-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
     }
-    .row-bookings-line {
+    .time-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .time-box span {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+    }
+    .time-box input[type="time"] {
+      height: 42px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--surface-tint);
+    }
+    .time-arrow {
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 16px;
+    }
+
+    .quick-presets {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
-      color: var(--muted);
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
     }
-    .booked-pill {
+    .quick-preset-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+      color: var(--black);
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      padding: 3px 9px;
-      border-radius: var(--r-sm);
-      background: rgba(17, 17, 17, 0.06);
-      color: var(--black);
+      cursor: pointer;
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s;
     }
-    .booked-pill.pending {
-      background: var(--surface-tint);
-      border: 1px dashed var(--black);
+    .quick-preset-btn:hover {
+      background: var(--black);
+      color: #FFFFFF;
+      border-color: var(--black);
     }
-    .row-free-tag {
-      font-weight: 700;
-      color: var(--green);
+
+    /* VISUAL WINDOW TIMELINE BAR */
+    .window-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .empty-schedule-box {
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--r-md);
-      padding: 20px;
-      text-align: center;
-      font-size: 13px;
+    .window-bar {
+      position: relative;
+      height: 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-alt);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .window-seg-booked {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(17, 17, 17, 0.28);
+    }
+    .window-seg-pending {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(17, 17, 17, 0.16),
+        rgba(17, 17, 17, 0.16) 4px,
+        rgba(17, 17, 17, 0.05) 4px,
+        rgba(17, 17, 17, 0.05) 8px
+      );
+    }
+    .window-seg-selected {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--green);
+      border-radius: 2px;
+    }
+    .window-seg-selected.conflict {
+      background: var(--red);
+    }
+    .window-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
       color: var(--muted);
-      background: var(--surface-tint);
+      font-family: var(--font-mono);
+    }
+    .day-error-msg {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red);
     }
 
     .booking-summary {
-      margin: 18px 0 0;
-      padding: 13px 16px;
+      margin: 16px 0 0;
+      padding: 12px 16px;
       background: var(--surface-tint);
       border: 1px solid var(--line);
       border-radius: var(--r-sm);
@@ -1437,18 +1491,6 @@
       .details-layout {
         grid-template-columns: 1fr;
       }
-      .builder-top-row {
-        grid-template-columns: 1fr 1fr;
-      }
-      .builder-top-row .add-date-btn {
-        grid-column: 1 / -1;
-      }
-      .schedule-row-main {
-        grid-template-columns: 1fr 1fr;
-      }
-      .schedule-row-main .schedule-date-cell {
-        grid-column: 1 / -1;
-      }
       .nav-org, .nav-divider {
         display: none;
       }
@@ -1506,13 +1548,8 @@
         min-height: auto;
         padding: 18px 20px;
       }
-      .builder-top-row,
-      .schedule-row-main,
       #bookingForm {
         grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      #bookingForm {
         gap: 14px;
       }
       .action-bar {
@@ -1699,7 +1736,7 @@
         <div id="facilityGrid"></div>
       </section>
 
-      <!-- DATE AND TIME SELECTION (REDESIGNED PER-DATE SCHEDULE BUILDER) -->
+      <!-- DATE AND TIME SELECTION -->
       <section id="bookingPage" class="page">
         <button type="button" class="back-button" onclick="goBackToFacilities()">← Back to venues</button>
         <div class="facility-header">
@@ -1712,43 +1749,34 @@
         </div>
 
         <div class="booking-panel">
-          <div class="builder-card">
-            <div class="builder-top-row">
-              <div class="form-group" style="margin:0">
-                <label for="pickerDate">Date</label>
-                <input type="date" id="pickerDate">
+          <div class="add-bar">
+            <div class="add-bar-inputs">
+              <div class="add-bar-field form-group" style="margin:0">
+                <label for="addDateInput">Add another date</label>
+                <input type="date" id="addDateInput">
               </div>
-              <div class="form-group" style="margin:0">
-                <label for="pickerStart">Start time</label>
-                <input type="time" id="pickerStart" step="900">
+              <div class="add-bar-actions">
+                <button type="button" class="btn-add" onclick="addSpecificDate()">+ Add date</button>
+                <button type="button" class="btn-ghost-sm" onclick="addNextDay()">+ Next day</button>
               </div>
-              <div class="form-group" style="margin:0">
-                <label for="pickerEnd">End time</label>
-                <input type="time" id="pickerEnd" step="900">
-              </div>
-              <button type="button" class="add-date-btn" onclick="addScheduleDate()">+ Add date</button>
             </div>
-            <div class="preset-strip" id="presetStrip">
-              <span class="preset-label">Quick times:</span>
-              <button type="button" class="preset-chip" onclick="applyPresetTimes('19:00', '21:00')">19:00 – 21:00 (2h)</button>
-              <button type="button" class="preset-chip" onclick="applyPresetTimes('19:00', '22:00')">19:00 – 22:00 (3h)</button>
-              <button type="button" class="preset-chip" onclick="applyPresetTimes('20:00', '22:00')">20:00 – 22:00 (2h)</button>
-              <span id="timePolicyHint" class="field-hint" style="margin:0 0 0 auto"></span>
+            <span id="timePolicyHint" class="field-hint"></span>
+          </div>
+
+          <div class="schedule-toolbar">
+            <h3>Your schedule (<span id="dayCountLabel">1 day</span>)</h3>
+            <div class="toolbar-right">
+              <button type="button" id="syncTimesBtn" class="btn-ghost-sm" onclick="copyFirstRowTimesToAll()" disabled>Match all days to 1st</button>
             </div>
           </div>
 
-          <div class="schedule-list-header">
-            <h3>Scheduled dates &amp; times</h3>
-            <button type="button" id="applyFirstToAllBtn" class="copy-all-btn" onclick="applyFirstRowTimesToAll()" disabled>Use first date's time for all</button>
-          </div>
-
-          <div id="scheduleEntriesContainer" class="schedule-entries"></div>
+          <div id="dayCardsContainer" class="day-cards"></div>
           <div id="bookingSummary" class="booking-summary hidden"></div>
         </div>
 
         <div class="action-bar">
           <div id="selectionLiveBanner" class="selection-live-banner" aria-live="polite">
-            <strong>Schedule</strong><span id="liveSelectionSummaryText">No dates added</span>
+            <strong>Schedule</strong><span id="liveSelectionSummaryText">Set your time</span>
           </div>
           <button type="button" id="continueButton" class="continue-button" onclick="showDetailsForm()" disabled>Continue</button>
         </div>
@@ -1848,7 +1876,7 @@
     <div class="modal-box">
       <div>
         <h3 id="rulesFacilityTitle">Venue guidelines</h3>
-        <p class="sub">Review and accept the terms below before building your schedule.</p>
+        <p class="sub">Review and accept the terms below before choosing your date and time.</p>
       </div>
       <div id="rulesContentBody" class="rules-body"></div>
       <label class="agree" for="agreeRulesCheckbox">
@@ -1933,12 +1961,7 @@
         display = `${jkpLabel} · KK5 Office`;
       }
 
-      return {
-        jkp: jkpLabel,
-        picName,
-        picPhone,
-        display
-      };
+      return { jkp: jkpLabel, picName, picPhone, display };
     }
 
     function escapeHtml(str) {
@@ -1949,9 +1972,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    const FACILITY_CATEGORY_OVERRIDES = {
-      "Gym": "sports"
-    };
+    const FACILITY_CATEGORY_OVERRIDES = { "Gym": "sports" };
 
     const PERSONAL_FACILITY_RULES = {
       "Gelanggang Futsal": { disabled: false, startTime: "19:00", endTime: "23:00", maxHoursPerDay: 3 },
@@ -1966,7 +1987,6 @@
       "Gelanggang Takraw/Badminton 1": { disabled: false, startTime: "19:00", endTime: "23:00", maxHoursPerDay: 3 },
       "Gelanggang Takraw/Badminton 2": { disabled: false, startTime: "19:00", endTime: "23:00", maxHoursPerDay: 3 },
       "Gelanggang Takraw/Badminton 3": { disabled: false, startTime: "19:00", endTime: "23:00", maxHoursPerDay: 3 },
-
       "Gym": { disabled: false, startTime: "08:00", endTime: "23:00", maxHoursPerDay: 2 },
       "Ballroom": { disabled: true, reason: "College activities only", maxHoursPerDay: 3 },
       "Bilik Kaca": { disabled: true, reason: "College activities only", maxHoursPerDay: 3 },
@@ -1979,7 +1999,6 @@
     let facilities = [];
     let selectedFacility = null;
     let pendingFacility = null;
-    // Array of { date: "YYYY-MM-DD", startTime: "HH:MM", endTime: "HH:MM" }
     let scheduleRows = [];
     let bookingsByDateCache = {};
     let maintenanceMode = false;
@@ -2020,12 +2039,11 @@
     const selectedFacilityPic = document.getElementById("selectedFacilityPic");
     const selectedFacilityLeadBadge = document.getElementById("selectedFacilityLeadBadge");
 
-    const pickerDateInput = document.getElementById("pickerDate");
-    const pickerStartInput = document.getElementById("pickerStart");
-    const pickerEndInput = document.getElementById("pickerEnd");
+    const addDateInput = document.getElementById("addDateInput");
     const timePolicyHint = document.getElementById("timePolicyHint");
-    const applyFirstToAllBtn = document.getElementById("applyFirstToAllBtn");
-    const scheduleEntriesContainer = document.getElementById("scheduleEntriesContainer");
+    const dayCountLabel = document.getElementById("dayCountLabel");
+    const syncTimesBtn = document.getElementById("syncTimesBtn");
+    const dayCardsContainer = document.getElementById("dayCardsContainer");
     const bookingSummary = document.getElementById("bookingSummary");
     const liveSelectionSummaryText = document.getElementById("liveSelectionSummaryText");
     const continueButton = document.getElementById("continueButton");
@@ -2038,9 +2056,7 @@
     document.addEventListener("DOMContentLoaded", initializeApp);
     bookingForm.addEventListener("submit", submitBooking);
 
-    function getLeadDaysForMode() {
-      return bookingMode === "college" ? 1 : 2;
-    }
+    function getLeadDaysForMode() { return bookingMode === "college" ? 1 : 2; }
 
     function getMinAllowedDateString() {
       const minDate = new Date();
@@ -2063,25 +2079,17 @@
       const cat = String(rawCategory || "").trim().toLowerCase();
       if (["sports", "sport", "sukan", "court", "courts"].includes(cat)) return "sports";
       if (["recreational", "recreation", "room", "rooms", "recreational rooms", "rekreasi"].includes(cat)) return "recreational";
-
       const name = String(facilityName || "").trim();
       const overrideKey = Object.keys(FACILITY_CATEGORY_OVERRIDES).find(k => k.toLowerCase() === name.toLowerCase());
       if (overrideKey) return FACILITY_CATEGORY_OVERRIDES[overrideKey];
-
       const lowerName = name.toLowerCase();
       const lowerJkp = String(jkp || "").trim().toLowerCase();
-      if (lowerName.includes("gelanggang") || lowerName.includes("court") || lowerName.includes("gym") || lowerJkp === "sukrea") {
-        return "sports";
-      }
+      if (lowerName.includes("gelanggang") || lowerName.includes("court") || lowerName.includes("gym") || lowerJkp === "sukrea") return "sports";
       return "recreational";
     }
 
     function getFacilityCategory(facilityObj) {
-      return normalizeCategoryValue(
-        facilityObj && facilityObj.category,
-        facilityObj && facilityObj.facility,
-        facilityObj && facilityObj.jkp
-      );
+      return normalizeCategoryValue(facilityObj && facilityObj.category, facilityObj && facilityObj.facility, facilityObj && facilityObj.jkp);
     }
 
     function selectFacilityCategory(category) {
@@ -2097,7 +2105,6 @@
     function updateCategoryCounts() {
       const sportsCount = facilities.filter(f => getFacilityCategory(f) === "sports").length;
       const recCount = facilities.filter(f => getFacilityCategory(f) === "recreational").length;
-
       document.getElementById("countAll").textContent = facilities.length;
       document.getElementById("countSports").textContent = sportsCount;
       document.getElementById("countRecreational").textContent = recCount;
@@ -2116,58 +2123,25 @@
     function getPersonalPolicyForFacility(facilityObj) {
       const name = String(facilityObj && facilityObj.facility ? facilityObj.facility : "").trim();
       const lower = name.toLowerCase();
-
-      let fallback = {
-        disabled: false,
-        reason: "College activities only",
-        startTime: null,
-        endTime: null,
-        maxHoursPerDay: DEFAULT_MAX_HOURS_PER_DAY
-      };
-
+      let fallback = { disabled: false, reason: "College activities only", startTime: null, endTime: null, maxHoursPerDay: DEFAULT_MAX_HOURS_PER_DAY };
       const exactKey = Object.keys(PERSONAL_FACILITY_RULES).find(k => k.toLowerCase() === lower);
       if (exactKey) {
         const cfg = PERSONAL_FACILITY_RULES[exactKey];
-        fallback = {
-          disabled: Boolean(cfg.disabled),
-          reason: cfg.reason || "College activities only",
-          startTime: cfg.startTime || null,
-          endTime: cfg.endTime || null,
-          maxHoursPerDay: cfg.maxHoursPerDay || DEFAULT_MAX_HOURS_PER_DAY
-        };
+        fallback = { disabled: Boolean(cfg.disabled), reason: cfg.reason || "College activities only", startTime: cfg.startTime || null, endTime: cfg.endTime || null, maxHoursPerDay: cfg.maxHoursPerDay || DEFAULT_MAX_HOURS_PER_DAY };
       } else if (lower.includes("gelanggang") || lower.includes("court")) {
-        fallback = {
-          disabled: false,
-          reason: "",
-          startTime: "19:00",
-          endTime: "23:00",
-          maxHoursPerDay: DEFAULT_MAX_HOURS_PER_DAY
-        };
+        fallback = { disabled: false, reason: "", startTime: "19:00", endTime: "23:00", maxHoursPerDay: DEFAULT_MAX_HOURS_PER_DAY };
       }
-
       if (!facilityObj) return fallback;
-
-      const hasSheetEnabled =
-        facilityObj.personalEnabled !== undefined &&
-        facilityObj.personalEnabled !== null &&
-        String(facilityObj.personalEnabled).trim() !== "";
-
-      const enabled = hasSheetEnabled
-        ? parseBooleanValue(facilityObj.personalEnabled, !fallback.disabled)
-        : !fallback.disabled;
-
+      const hasSheetEnabled = facilityObj.personalEnabled !== undefined && facilityObj.personalEnabled !== null && String(facilityObj.personalEnabled).trim() !== "";
+      const enabled = hasSheetEnabled ? parseBooleanValue(facilityObj.personalEnabled, !fallback.disabled) : !fallback.disabled;
       const sheetStart = String(facilityObj.personalStart || "").trim();
       const sheetEnd = String(facilityObj.personalEnd || "").trim();
       const rawMax = Number(facilityObj.personalMaxHours);
-
-      const finalStart = sheetStart || (hasSheetEnabled ? null : fallback.startTime);
-      const finalEnd = sheetEnd || (hasSheetEnabled ? null : fallback.endTime);
-
       return {
         disabled: !enabled,
         reason: !enabled ? fallback.reason : "",
-        startTime: finalStart,
-        endTime: finalEnd,
+        startTime: sheetStart || (hasSheetEnabled ? null : fallback.startTime),
+        endTime: sheetEnd || (hasSheetEnabled ? null : fallback.endTime),
         maxHoursPerDay: (!isNaN(rawMax) && rawMax > 0) ? rawMax : fallback.maxHoursPerDay
       };
     }
@@ -2175,13 +2149,11 @@
     function getEffectiveModeRestriction(facilityObj) {
       if (bookingMode === "personal") {
         const p = getPersonalPolicyForFacility(facilityObj);
-        const startMin = p.startTime ? parseTimeToMinutes(p.startTime, false) : null;
-        const endMin = p.endTime ? parseTimeToMinutes(p.endTime, true) : null;
         return {
           disabled: p.disabled,
           reason: p.reason,
-          startMin: startMin,
-          endMin: endMin,
+          startMin: p.startTime ? parseTimeToMinutes(p.startTime, false) : null,
+          endMin: p.endTime ? parseTimeToMinutes(p.endTime, true) : null,
           startStr: p.startTime || "",
           endStr: p.endTime || "",
           windowLabel: p.startTime && p.endTime ? `${p.startTime} – ${p.endTime}` : null,
@@ -2202,15 +2174,44 @@
       };
     }
 
+    function getWindowBoundsMinutes(facilityObj) {
+      const modeRule = getEffectiveModeRestriction(facilityObj);
+      if (!modeRule.unrestrictedHours) {
+        const openMin = modeRule.startMin !== null ? modeRule.startMin : (parseTimeToMinutes(facilityObj.openingTime, false) ?? 8 * 60);
+        const closeMin = modeRule.endMin !== null ? modeRule.endMin : (parseTimeToMinutes(facilityObj.closingTime, true) ?? 23 * 60);
+        return { openMin, closeMin: Math.max(openMin + 60, closeMin) };
+      }
+      return { openMin: 0, closeMin: 24 * 60 };
+    }
+
+    function getQuickPresetsForFacility(facilityObj) {
+      const { openMin, closeMin } = getWindowBoundsMinutes(facilityObj);
+      const presets = [];
+      const addIfFit = (s, e) => {
+        const sM = parseTimeToMinutes(s, false);
+        const eM = parseTimeToMinutes(e, true);
+        if (sM !== null && eM !== null && sM >= openMin && eM <= closeMin && eM > sM) {
+          const hrs = (eM - sM) / 60;
+          presets.push({ start: s, end: e, label: `${s}–${e} (${Number.isInteger(hrs) ? hrs : hrs.toFixed(1)}h)` });
+        }
+      };
+      addIfFit("19:00", "21:00");
+      addIfFit("19:00", "22:00");
+      addIfFit("20:00", "22:00");
+      addIfFit("09:00", "11:00");
+      addIfFit("14:00", "16:00");
+      if (presets.length === 0) {
+        const endPreset = minutesToTimeStr(Math.min(closeMin, openMin + 120));
+        presets.push({ start: minutesToTimeStr(openMin), end: endPreset, label: `${minutesToTimeStr(openMin)}–${endPreset} (2h)` });
+      }
+      return presets.slice(0, 3);
+    }
+
     function selectBookingMode(mode) {
       document.querySelectorAll(".mode-card").forEach(card => {
         card.classList.toggle("active", card.dataset.mode === mode);
       });
-
-      if (mode === "external") {
-        openExternalModal();
-        return;
-      }
+      if (mode === "external") { openExternalModal(); return; }
 
       bookingMode = mode;
       const modeLabel = document.getElementById("activeModeLabel");
@@ -2265,18 +2266,12 @@
     function closeExternalModal() {
       document.getElementById("externalModal").classList.remove("open");
       document.body.style.overflow = "";
-      if (!bookingMode) {
-        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("active"));
-      }
+      if (!bookingMode) document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("active"));
     }
 
     async function copyExternalEmail() {
-      try {
-        await navigator.clipboard.writeText(EXTERNAL_EMAIL);
-        toast("Copied " + EXTERNAL_EMAIL);
-      } catch (e) {
-        toast("Email: " + EXTERNAL_EMAIL);
-      }
+      try { await navigator.clipboard.writeText(EXTERNAL_EMAIL); toast("Copied " + EXTERNAL_EMAIL); }
+      catch (e) { toast("Email: " + EXTERNAL_EMAIL); }
     }
 
     async function fetchGviz(sheetName) {
@@ -2311,16 +2306,12 @@
           });
         }
         if (maintenanceMode) {
-          if (!maintenanceBanner.textContent.trim()) {
-            maintenanceBanner.innerHTML = "<strong>Maintenance:</strong> Online bookings are temporarily paused.";
-          } else {
-            maintenanceBanner.innerHTML = "<strong>Maintenance:</strong> " + maintenanceBanner.textContent.trim();
-          }
+          maintenanceBanner.innerHTML = maintenanceBanner.textContent.trim()
+            ? "<strong>Maintenance:</strong> " + maintenanceBanner.textContent.trim()
+            : "<strong>Maintenance:</strong> Online bookings are temporarily paused.";
           maintenanceBanner.classList.remove("hidden");
         }
-      } catch (err) {
-        console.error("Maintenance check failed:", err);
-      }
+      } catch (err) { console.error("Maintenance check failed:", err); }
     }
 
     async function loadFacilities() {
@@ -2333,7 +2324,6 @@
           body: JSON.stringify({ action: "getPublicFacilities", t: new Date().getTime() })
         });
         const result = await response.json();
-
         if (result.success && Array.isArray(result.data)) {
           facilities = result.data.map(item => ({
             facility: item.name,
@@ -2352,24 +2342,20 @@
             personalMaxHours: item.personalMaxHours
           }));
         } else {
-          const data = await fetchGviz("Facilities");
-          facilities = parseFacilities(data);
+          facilities = parseFacilities(await fetchGviz("Facilities"));
         }
         updateCategoryCounts();
         renderFacilities();
       } catch (error) {
         try {
-          const data = await fetchGviz("Facilities");
-          facilities = parseFacilities(data);
+          facilities = parseFacilities(await fetchGviz("Facilities"));
           updateCategoryCounts();
           renderFacilities();
         } catch (err) {
           errorMessage.textContent = "Failed to load venues. " + error.message;
           errorMessage.classList.remove("hidden");
         }
-      } finally {
-        facilityLoading.classList.add("hidden");
-      }
+      } finally { facilityLoading.classList.add("hidden"); }
     }
 
     function getCellValue(cell) {
@@ -2382,34 +2368,22 @@
       return data.table.rows.map(row => {
         const cells = row.c || [];
         const facility = String(getCellValue(cells[0])).trim();
-        const openingTime = normalizeSheetTime(cells[1]);
-        const closingTime = normalizeSheetTime(cells[2]);
-        const status = String(getCellValue(cells[3]) || "ACTIVE").trim().toUpperCase();
-        const notice = String(getCellValue(cells[4]) || "").trim();
-        const rules = String(getCellValue(cells[5]) || "").trim();
-        const personalEnabled = String(getCellValue(cells[6]) || "").trim();
-        const personalStart = normalizeSheetTime(cells[7]);
-        const personalEnd = normalizeSheetTime(cells[8]);
-        const personalMaxHours = String(getCellValue(cells[9]) || "").trim();
-        const picName = String(getCellValue(cells[10]) || "").trim();
-        const picPhone = String(getCellValue(cells[11]) || "").trim();
-        const category = String(getCellValue(cells[12]) || "").trim();
         if (!facility || facility.toLowerCase() === "facility") return null;
         return {
           facility,
           jkp: "",
-          picName,
-          picPhone,
-          category,
-          openingTime,
-          closingTime,
-          status: status === "ACTIVE" ? "ACTIVE" : "INACTIVE",
-          notice,
-          rules,
-          personalEnabled,
-          personalStart,
-          personalEnd,
-          personalMaxHours
+          openingTime: normalizeSheetTime(cells[1]),
+          closingTime: normalizeSheetTime(cells[2]),
+          status: String(getCellValue(cells[3]) || "ACTIVE").trim().toUpperCase() === "ACTIVE" ? "ACTIVE" : "INACTIVE",
+          notice: String(getCellValue(cells[4]) || "").trim(),
+          rules: String(getCellValue(cells[5]) || "").trim(),
+          personalEnabled: String(getCellValue(cells[6]) || "").trim(),
+          personalStart: normalizeSheetTime(cells[7]),
+          personalEnd: normalizeSheetTime(cells[8]),
+          personalMaxHours: String(getCellValue(cells[9]) || "").trim(),
+          picName: String(getCellValue(cells[10]) || "").trim(),
+          picPhone: String(getCellValue(cells[11]) || "").trim(),
+          category: String(getCellValue(cells[12]) || "").trim()
         };
       }).filter(Boolean);
     }
@@ -2426,23 +2400,15 @@
       card.setAttribute("role", "button");
       if (isInactive) card.setAttribute("aria-disabled", "true");
       card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } });
-
       card.addEventListener("click", () => {
-        if (maintenanceMode) {
-          toast("Online bookings are temporarily paused.");
-          return;
-        }
+        if (maintenanceMode) { toast("Online bookings are temporarily paused."); return; }
         if (facility.status !== "ACTIVE") return;
-        if (modeRule.disabled) {
-          toast(modeRule.reason || "Unavailable for this booking category.");
-          return;
-        }
+        if (modeRule.disabled) { toast(modeRule.reason || "Unavailable for this booking category."); return; }
         triggerFacilityRulesModal(facility);
       });
 
       const topMeta = document.createElement("div");
       topMeta.className = "facility-card-top";
-
       const catTag = document.createElement("span");
       catTag.className = "facility-cat-tag";
       catTag.textContent = cat === "sports" ? "Sports" : "Recreational";
@@ -2461,13 +2427,9 @@
 
       const hours = document.createElement("div");
       hours.className = "facility-hours";
-      if (bookingMode === "college") {
-        hours.textContent = "00:00 – 24:00 (24h)";
-      } else if (modeRule.windowLabel) {
-        hours.textContent = modeRule.windowLabel;
-      } else {
-        hours.textContent = facility.openingTime && facility.closingTime ? facility.openingTime + " – " + facility.closingTime : "08:00 – 23:00";
-      }
+      if (bookingMode === "college") hours.textContent = "00:00 – 24:00 (24h)";
+      else if (modeRule.windowLabel) hours.textContent = modeRule.windowLabel;
+      else hours.textContent = facility.openingTime && facility.closingTime ? facility.openingTime + " – " + facility.closingTime : "08:00 – 23:00";
 
       const cardContent = document.createElement("div");
       cardContent.appendChild(topMeta);
@@ -2481,10 +2443,7 @@
         cardContent.appendChild(picDiv);
       }
 
-      const extraNotice = facility.status === "ACTIVE" && modeRule.disabled && modeRule.reason
-        ? modeRule.reason
-        : facility.notice;
-
+      const extraNotice = facility.status === "ACTIVE" && modeRule.disabled && modeRule.reason ? modeRule.reason : facility.notice;
       if (extraNotice) {
         const noticeDiv = document.createElement("div");
         noticeDiv.className = "facility-notice";
@@ -2494,11 +2453,9 @@
 
       const foot = document.createElement("div");
       foot.className = "facility-card-foot";
-
       const status = document.createElement("div");
       status.className = "facility-status " + (isInactive ? "unavailable" : "available");
       status.textContent = isInactive ? "Unavailable" : "Available";
-
       foot.appendChild(status);
 
       if (!isInactive) {
@@ -2517,17 +2474,14 @@
       if (!items.length) return;
       const section = document.createElement("div");
       section.className = "facility-group";
-
       const heading = document.createElement("h3");
       heading.className = "facility-group-heading";
       heading.innerHTML = `<span>${titleText}</span><span class="group-pill">${items.length}</span>`;
       section.appendChild(heading);
-
       const grid = document.createElement("div");
       grid.className = "facility-grid";
       items.forEach(facility => grid.appendChild(buildFacilityCard(facility)));
       section.appendChild(grid);
-
       container.appendChild(section);
     }
 
@@ -2535,7 +2489,6 @@
       facilityGrid.innerHTML = "";
       const sportsItems = facilities.filter(f => getFacilityCategory(f) === "sports");
       const recreationalItems = facilities.filter(f => getFacilityCategory(f) === "recreational");
-
       if (activeCategoryFilter === "all") {
         appendGroupSection(facilityGrid, "Sports facilities", sportsItems);
         appendGroupSection(facilityGrid, "Recreational rooms", recreationalItems);
@@ -2550,18 +2503,11 @@
       pendingFacility = facility;
       const picInfo = resolveFacilityPic(facility);
       document.getElementById("rulesFacilityTitle").textContent = facility.facility;
-
       let rulesHtml = facility.rules ? facility.rules : (SPECIFIC_RULES[facility.facility] || DEFAULT_RULES);
-      if (picInfo.display) {
-        rulesHtml += `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">Facility PIC: <strong>${escapeHtml(picInfo.display)}</strong></div>`;
-      }
-      if (bookingMode === "college") {
-        rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>1 day ahead</strong> · 24h window</div>`;
-      } else {
-        rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>2 days ahead</strong></div>`;
-      }
+      if (picInfo.display) rulesHtml += `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">Facility PIC: <strong>${escapeHtml(picInfo.display)}</strong></div>`;
+      if (bookingMode === "college") rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>1 day ahead</strong> · 24h window</div>`;
+      else rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>2 days ahead</strong></div>`;
       document.getElementById("rulesContentBody").innerHTML = rulesHtml;
-
       document.getElementById("agreeRulesCheckbox").checked = false;
       toggleProceedButton();
       document.getElementById("rulesModal").classList.add("open");
@@ -2576,8 +2522,7 @@
     }
 
     function toggleProceedButton() {
-      const isChecked = document.getElementById("agreeRulesCheckbox").checked;
-      document.getElementById("proceedBtn").disabled = !isChecked;
+      document.getElementById("proceedBtn").disabled = !document.getElementById("agreeRulesCheckbox").checked;
     }
 
     function confirmRulesAndProceed() {
@@ -2615,7 +2560,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openFacility(facility) {
+    async function openFacility(facility) {
       selectedFacility = facility;
       const modeRule = getEffectiveModeRestriction(facility);
       const picInfo = resolveFacilityPic(facility);
@@ -2640,16 +2585,20 @@
       resetBookingState();
 
       const minDateStr = getMinAllowedDateString();
-      pickerDateInput.min = minDateStr;
-      pickerDateInput.value = minDateStr;
+      addDateInput.min = minDateStr;
+      addDateInput.value = getNextAvailableDateString(minDateStr);
 
-      if (bookingMode === "personal" && modeRule.startStr) {
-        pickerStartInput.value = modeRule.startStr;
-      }
+      const defaultPreset = getQuickPresetsForFacility(facility)[0] || { start: modeRule.startStr || "19:00", end: "" };
+      scheduleRows = [{
+        date: minDateStr,
+        startTime: modeRule.startStr || defaultPreset.start,
+        endTime: defaultPreset.end
+      }];
 
-      renderScheduleRows();
+      renderDayCards();
       evaluateScheduleValidity();
       showPage(bookingPage);
+      await ensureBookingsLoadedForDates([minDateStr]);
     }
 
     function goBackToFacilities() { showPage(facilityPage); }
@@ -2658,81 +2607,86 @@
     function resetBookingState() {
       scheduleRows = [];
       bookingsByDateCache = {};
-      pickerDateInput.value = "";
-      pickerStartInput.value = "";
-      pickerEndInput.value = "";
-      scheduleEntriesContainer.innerHTML = "";
+      addDateInput.value = "";
+      dayCardsContainer.innerHTML = "";
       bookingSummary.className = "booking-summary hidden";
       bookingSummary.textContent = "";
-      liveSelectionSummaryText.textContent = "No dates added";
-      applyFirstToAllBtn.disabled = true;
+      liveSelectionSummaryText.textContent = "Set your time";
+      syncTimesBtn.disabled = true;
       continueButton.disabled = true;
     }
 
-    function applyPresetTimes(startStr, endStr) {
-      pickerStartInput.value = startStr;
-      pickerEndInput.value = endStr;
-      if (scheduleRows.length === 1) {
-        updateRowTime(0, "startTime", startStr);
-        updateRowTime(0, "endTime", endStr);
+    function getNextAvailableDateString(fromDateStr) {
+      const existing = new Set(scheduleRows.map(r => r.date));
+      const d = parseDateOnly(fromDateStr) || parseDateOnly(getMinAllowedDateString());
+      while (existing.has(formatDateObject(d))) {
+        d.setDate(d.getDate() + 1);
       }
+      return formatDateObject(d);
     }
 
-    async function addScheduleDate() {
+    async function insertDateRow(dateVal) {
       if (!selectedFacility) return;
       const minDateStr = getMinAllowedDateString();
-      const dateVal = pickerDateInput.value;
-
-      if (!dateVal) {
-        toast("Please select a date first.");
-        return;
-      }
+      if (!dateVal) { toast("Pick a date first."); return; }
       if (dateVal < minDateStr) {
         const leadDays = getLeadDaysForMode();
-        toast(`Must book at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
-        pickerDateInput.value = minDateStr;
+        toast(`Must be at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
         return;
       }
       if (scheduleRows.some(r => r.date === dateVal)) {
-        toast(`${dateVal} is already in your schedule below.`);
+        toast(`${dateVal} is already in your schedule.`);
         return;
       }
 
+      const lastRow = scheduleRows[scheduleRows.length - 1];
       const modeRule = getEffectiveModeRestriction(selectedFacility);
-      const defaultStart = pickerStartInput.value || modeRule.startStr || "19:00";
-      const defaultEnd = pickerEndInput.value || "";
+      const defaultPreset = getQuickPresetsForFacility(selectedFacility)[0] || { start: modeRule.startStr || "19:00", end: "" };
 
       scheduleRows.push({
         date: dateVal,
-        startTime: defaultStart,
-        endTime: defaultEnd
+        startTime: (lastRow && lastRow.startTime) || modeRule.startStr || defaultPreset.start,
+        endTime: (lastRow && lastRow.endTime) || defaultPreset.end
       });
       scheduleRows.sort((a, b) => a.date.localeCompare(b.date));
 
-      // Advance pickerDate to next day for fast multi-day entry
-      const nextDay = parseDateOnly(dateVal);
-      nextDay.setDate(nextDay.getDate() + 1);
-      pickerDateInput.value = formatDateObject(nextDay);
-
-      renderScheduleRows();
+      addDateInput.value = getNextAvailableDateString(dateVal);
+      renderDayCards();
       evaluateScheduleValidity();
-      await ensureBookingsLoadedForDates(scheduleRows.map(r => r.date));
+      await ensureBookingsLoadedForDates([dateVal]);
     }
 
-    function removeScheduleRow(index) {
+    async function addSpecificDate() {
+      await insertDateRow(addDateInput.value);
+    }
+
+    async function addNextDay() {
+      const minDateStr = getMinAllowedDateString();
+      const baseDate = scheduleRows.length > 0 ? scheduleRows[scheduleRows.length - 1].date : minDateStr;
+      const next = parseDateOnly(baseDate);
+      next.setDate(next.getDate() + 1);
+      await insertDateRow(formatDateObject(next));
+    }
+
+    function removeDayRow(index) {
+      if (scheduleRows.length <= 1) {
+        toast("At least 1 date is required.");
+        return;
+      }
       scheduleRows.splice(index, 1);
-      renderScheduleRows();
+      renderDayCards();
       evaluateScheduleValidity();
     }
 
-    function updateRowTime(index, field, val) {
+    function setRowTimes(index, startVal, endVal) {
       if (!scheduleRows[index]) return;
-      scheduleRows[index][field] = val;
-      renderScheduleRows();
+      if (startVal !== null) scheduleRows[index].startTime = startVal;
+      if (endVal !== null) scheduleRows[index].endTime = endVal;
+      renderDayCards();
       evaluateScheduleValidity();
     }
 
-    function applyFirstRowTimesToAll() {
+    function copyFirstRowTimesToAll() {
       if (scheduleRows.length < 2) return;
       const first = scheduleRows[0];
       if (!first.startTime || !first.endTime) {
@@ -2743,47 +2697,44 @@
         scheduleRows[i].startTime = first.startTime;
         scheduleRows[i].endTime = first.endTime;
       }
-      renderScheduleRows();
+      renderDayCards();
       evaluateScheduleValidity();
-      toast(`Applied ${first.startTime} – ${first.endTime} to all ${scheduleRows.length} dates.`);
+      toast(`Applied ${first.startTime} – ${first.endTime} to all ${scheduleRows.length} days.`);
     }
 
     function validateSingleRow(row) {
       const minDateStr = getMinAllowedDateString();
       if (!row.date || row.date < minDateStr) {
         const leadDays = getLeadDaysForMode();
-        return { ok: false, error: `Must be at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`, durationMin: 0 };
+        return { ok: false, error: `Must be at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`, durationMin: 0, conflict: false };
       }
       if (!row.startTime || !row.endTime) {
-        return { ok: false, error: "Select both start and end time.", durationMin: 0 };
+        return { ok: false, error: "Choose both start and end time.", durationMin: 0, conflict: false };
       }
 
       const startMin = parseTimeToMinutes(row.startTime, false);
       const endMin = parseTimeToMinutes(row.endTime, true);
       if (startMin === null || endMin === null) {
-        return { ok: false, error: "Invalid time value.", durationMin: 0 };
+        return { ok: false, error: "Invalid time.", durationMin: 0, conflict: false };
       }
       if (endMin <= startMin) {
-        return { ok: false, error: "End time must be after start time.", durationMin: 0 };
+        return { ok: false, error: "End time must be after start time.", durationMin: 0, conflict: false };
       }
 
       const durationMin = endMin - startMin;
       if (durationMin < MIN_DURATION_MINUTES) {
-        return { ok: false, error: `Minimum duration is ${MIN_DURATION_MINUTES} minutes.`, durationMin: 0 };
+        return { ok: false, error: `Minimum ${MIN_DURATION_MINUTES} minutes.`, durationMin: 0, conflict: false };
       }
 
       const modeRule = getEffectiveModeRestriction(selectedFacility);
       if (!modeRule.unrestrictedHours) {
-        const openMin = modeRule.startMin !== null ? modeRule.startMin : (parseTimeToMinutes(selectedFacility.openingTime, false) ?? 8 * 60);
-        const closeMin = modeRule.endMin !== null ? modeRule.endMin : (parseTimeToMinutes(selectedFacility.closingTime, true) ?? 23 * 60);
-
+        const { openMin, closeMin } = getWindowBoundsMinutes(selectedFacility);
         if (startMin < openMin || endMin > closeMin) {
           const label = modeRule.windowLabel || `${minutesToTimeStr(openMin)} – ${minutesToTimeStr(closeMin)}`;
-          return { ok: false, error: `Outside allowed window (${label}).`, durationMin };
+          return { ok: false, error: `Allowed window: ${label}.`, durationMin, conflict: false };
         }
-
         if (modeRule.maxHoursPerDay && durationMin > modeRule.maxHoursPerDay * 60) {
-          return { ok: false, error: `Exceeds max ${modeRule.maxHoursPerDay}h/day limit.`, durationMin };
+          return { ok: false, error: `Max ${modeRule.maxHoursPerDay}h per day for ${selectedFacility.facility}.`, durationMin, conflict: false };
         }
       }
 
@@ -2792,120 +2743,183 @@
         const bS = parseTimeToMinutes(b.start, false);
         const bE = parseTimeToMinutes(b.end, true);
         if (bS !== null && bE !== null && startMin < bE && endMin > bS) {
-          return { ok: false, error: `Overlaps ${b.status.toLowerCase()} booking (${b.start} – ${b.end}).`, durationMin };
+          return { ok: false, error: `Overlaps ${b.status.toLowerCase()} booking (${b.start} – ${b.end}).`, durationMin, conflict: true };
         }
       }
 
-      return { ok: true, error: "", durationMin };
+      return { ok: true, error: "", durationMin, conflict: false };
     }
 
-    function renderScheduleRows() {
-      applyFirstToAllBtn.disabled = scheduleRows.length < 2;
+    function renderDayCards() {
+      dayCountLabel.textContent = `${scheduleRows.length} ${scheduleRows.length === 1 ? "day" : "days"}`;
+      syncTimesBtn.disabled = scheduleRows.length < 2;
+      dayCardsContainer.innerHTML = "";
 
-      if (scheduleRows.length === 0) {
-        scheduleEntriesContainer.innerHTML = `
-          <div class="empty-schedule-box">
-            No dates added yet. Pick a date and time above and click <strong>+ Add date</strong>.
-          </div>
-        `;
-        return;
-      }
+      const { openMin, closeMin } = getWindowBoundsMinutes(selectedFacility);
+      const spanMin = Math.max(60, closeMin - openMin);
+      const presets = getQuickPresetsForFacility(selectedFacility);
 
-      scheduleEntriesContainer.innerHTML = "";
       scheduleRows.forEach((row, idx) => {
         const check = validateSingleRow(row);
         const dateObj = parseDateOnly(row.date);
         const bookings = bookingsByDateCache[row.date] || [];
 
         const card = document.createElement("div");
-        card.className = "schedule-row-card" + (check.ok ? "" : " has-error");
+        card.className = "day-card" + (check.ok ? "" : " invalid");
 
-        const main = document.createElement("div");
-        main.className = "schedule-row-main";
+        const top = document.createElement("div");
+        top.className = "day-card-top";
 
-        const dateCell = document.createElement("div");
-        dateCell.className = "schedule-date-cell";
-        dateCell.innerHTML = `<span class="schedule-date-badge">${escapeHtml(formatDateForDisplay(dateObj))}</span><span class="schedule-date-sub">${escapeHtml(row.date)}</span>`;
+        const headingGroup = document.createElement("div");
+        headingGroup.className = "day-heading-group";
+        headingGroup.innerHTML = `<span class="day-card-title">${escapeHtml(formatDateForDisplay(dateObj))}</span><span class="day-card-iso">${escapeHtml(row.date)}</span>`;
 
+        const controls = document.createElement("div");
+        controls.className = "day-card-controls";
+        const durBadge = document.createElement("span");
+        durBadge.className = "day-dur-badge";
+        if (check.durationMin > 0) {
+          const hrs = check.durationMin / 60;
+          durBadge.textContent = `${Number.isInteger(hrs) ? hrs : hrs.toFixed(1)}h`;
+        } else {
+          durBadge.textContent = "—";
+        }
+        controls.appendChild(durBadge);
+
+        if (scheduleRows.length > 1) {
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "day-remove-btn";
+          rmBtn.textContent = "Remove";
+          rmBtn.addEventListener("click", () => removeDayRow(idx));
+          controls.appendChild(rmBtn);
+        }
+
+        top.appendChild(headingGroup);
+        top.appendChild(controls);
+        card.appendChild(top);
+
+        // Start -> End time inputs
+        const timeRow = document.createElement("div");
+        timeRow.className = "time-pick-row";
+
+        const startBox = document.createElement("div");
+        startBox.className = "time-box";
+        const startLabel = document.createElement("span");
+        startLabel.textContent = "Start";
         const startInput = document.createElement("input");
         startInput.type = "time";
         startInput.step = "900";
         startInput.value = row.startTime;
-        startInput.setAttribute("aria-label", `Start time for ${row.date}`);
-        startInput.addEventListener("change", e => updateRowTime(idx, "startTime", e.target.value));
+        startInput.addEventListener("change", e => setRowTimes(idx, e.target.value, null));
+        startBox.appendChild(startLabel);
+        startBox.appendChild(startInput);
 
+        const arrow = document.createElement("span");
+        arrow.className = "time-arrow";
+        arrow.textContent = "→";
+
+        const endBox = document.createElement("div");
+        endBox.className = "time-box";
+        const endLabel = document.createElement("span");
+        endLabel.textContent = "End";
         const endInput = document.createElement("input");
         endInput.type = "time";
         endInput.step = "900";
         endInput.value = row.endTime;
-        endInput.setAttribute("aria-label", `End time for ${row.date}`);
-        endInput.addEventListener("change", e => updateRowTime(idx, "endTime", e.target.value));
+        endInput.addEventListener("change", e => setRowTimes(idx, null, e.target.value));
+        endBox.appendChild(endLabel);
+        endBox.appendChild(endInput);
 
-        const durPill = document.createElement("span");
-        durPill.className = "row-duration-pill";
-        if (check.durationMin > 0) {
-          const hrs = check.durationMin / 60;
-          durPill.textContent = `${Number.isInteger(hrs) ? hrs : hrs.toFixed(1)}h`;
-        } else {
-          durPill.textContent = "—";
+        timeRow.appendChild(startBox);
+        timeRow.appendChild(arrow);
+        timeRow.appendChild(endBox);
+        card.appendChild(timeRow);
+
+        // Quick duration/time pills
+        if (presets.length > 0) {
+          const presetWrap = document.createElement("div");
+          presetWrap.className = "quick-presets";
+          presets.forEach(p => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quick-preset-btn";
+            btn.textContent = p.label;
+            btn.addEventListener("click", () => setRowTimes(idx, p.start, p.end));
+            presetWrap.appendChild(btn);
+          });
+          card.appendChild(presetWrap);
         }
 
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "row-remove-btn";
-        removeBtn.textContent = "Remove";
-        removeBtn.addEventListener("click", () => removeScheduleRow(idx));
+        // Visual timeline bar showing existing bookings & chosen range
+        const barWrap = document.createElement("div");
+        barWrap.className = "window-bar-wrap";
+        const bar = document.createElement("div");
+        bar.className = "window-bar";
 
-        main.appendChild(dateCell);
-        main.appendChild(startInput);
-        main.appendChild(endInput);
-        main.appendChild(durPill);
-        main.appendChild(removeBtn);
-        card.appendChild(main);
+        const clampPct = m => Math.max(0, Math.min(100, ((m - openMin) / spanMin) * 100));
+
+        bookings.forEach(b => {
+          const bS = parseTimeToMinutes(b.start, false);
+          const bE = parseTimeToMinutes(b.end, true);
+          if (bS === null || bE === null) return;
+          const left = clampPct(bS);
+          const width = Math.max(1.5, clampPct(bE) - left);
+          const seg = document.createElement("div");
+          seg.className = b.status === "APPROVED" ? "window-seg-booked" : "window-seg-pending";
+          seg.style.left = `${left}%`;
+          seg.style.width = `${width}%`;
+          seg.title = `${b.start} – ${b.end} (${b.status})`;
+          bar.appendChild(seg);
+        });
+
+        const sMin = parseTimeToMinutes(row.startTime, false);
+        const eMin = parseTimeToMinutes(row.endTime, true);
+        if (sMin !== null && eMin !== null && eMin > sMin) {
+          const left = clampPct(sMin);
+          const width = Math.max(2, clampPct(eMin) - left);
+          const selSeg = document.createElement("div");
+          selSeg.className = "window-seg-selected" + (check.conflict ? " conflict" : "");
+          selSeg.style.left = `${left}%`;
+          selSeg.style.width = `${width}%`;
+          bar.appendChild(selSeg);
+        }
+
+        const legend = document.createElement("div");
+        legend.className = "window-legend";
+        const busyText = bookings.length > 0
+          ? bookings.map(b => `${b.start}–${b.end} (${b.status === "APPROVED" ? "Booked" : "Pending"})`).join(", ")
+          : "No existing bookings";
+        legend.innerHTML = `<span>${minutesToTimeStr(openMin)}</span><span>${escapeHtml(busyText)}</span><span>${closeMin === 24 * 60 ? "24:00" : minutesToTimeStr(closeMin)}</span>`;
+
+        barWrap.appendChild(bar);
+        barWrap.appendChild(legend);
+        card.appendChild(barWrap);
 
         if (!check.ok && check.error) {
           const errDiv = document.createElement("div");
-          errDiv.className = "row-error-text";
+          errDiv.className = "day-error-msg";
           errDiv.textContent = check.error;
           card.appendChild(errDiv);
         }
 
-        const bookingsLine = document.createElement("div");
-        bookingsLine.className = "row-bookings-line";
-        if (bookings.length === 0) {
-          bookingsLine.innerHTML = `<span>Existing:</span> <span class="row-free-tag">No bookings yet</span>`;
-        } else {
-          bookingsLine.innerHTML = `<span>Existing:</span>`;
-          bookings.forEach(b => {
-            const pill = document.createElement("span");
-            pill.className = "booked-pill" + (b.status === "PENDING" ? " pending" : "");
-            pill.textContent = `${b.start} – ${b.end} (${b.status === "APPROVED" ? "Booked" : "Pending"})`;
-            bookingsLine.appendChild(pill);
-          });
-        }
-        card.appendChild(bookingsLine);
-
-        scheduleEntriesContainer.appendChild(card);
+        dayCardsContainer.appendChild(card);
       });
     }
 
     function evaluateScheduleValidity() {
       if (!selectedFacility || scheduleRows.length === 0) {
         bookingSummary.className = "booking-summary hidden";
-        bookingSummary.textContent = "";
-        liveSelectionSummaryText.textContent = "No dates added";
+        liveSelectionSummaryText.textContent = "Set your time";
         continueButton.disabled = true;
         return;
       }
 
       let totalMinutes = 0;
       let firstError = "";
-
       for (const row of scheduleRows) {
         const check = validateSingleRow(row);
-        if (!check.ok && !firstError) {
-          firstError = `${row.date}: ${check.error}`;
-        }
+        if (!check.ok && !firstError) firstError = `${row.date}: ${check.error}`;
         totalMinutes += check.durationMin;
       }
 
@@ -2920,9 +2934,8 @@
       const totalHours = totalMinutes / 60;
       const hoursLabel = Number.isInteger(totalHours) ? totalHours : totalHours.toFixed(1);
       const dayLabel = `${scheduleRows.length} ${scheduleRows.length === 1 ? "day" : "days"}`;
-
       bookingSummary.className = "booking-summary valid";
-      bookingSummary.innerHTML = `<span>${escapeHtml(dayLabel)} scheduled with custom times</span><span>${hoursLabel}h total</span>`;
+      bookingSummary.innerHTML = `<span>${escapeHtml(dayLabel)} ready</span><span>${hoursLabel}h total</span>`;
       liveSelectionSummaryText.textContent = `${dayLabel} · ${hoursLabel}h total`;
       continueButton.disabled = false;
     }
@@ -2931,27 +2944,20 @@
       if (!selectedFacility || !datesArr || datesArr.length === 0) return;
       const missing = datesArr.filter(d => !Object.prototype.hasOwnProperty.call(bookingsByDateCache, d));
       if (missing.length === 0) return;
-
       const sorted = [...missing].sort();
-      const rangeStart = sorted[0];
-      const rangeEnd = sorted[sorted.length - 1];
-
       try {
         const data = await fetchGviz("Bookings");
-        const parsed = parseBookingsForRange(data, selectedFacility.facility, rangeStart, rangeEnd);
+        const parsed = parseBookingsForRange(data, selectedFacility.facility, sorted[0], sorted[sorted.length - 1]);
         Object.assign(bookingsByDateCache, parsed);
-        renderScheduleRows();
+        renderDayCards();
         evaluateScheduleValidity();
-      } catch (err) {
-        console.error("Failed to load bookings for schedule rows:", err);
-      }
+      } catch (err) { console.error("Failed to load bookings:", err); }
     }
 
     function parseBookingsForRange(data, facilityName, startStr, endStr) {
       const map = {};
       getDatesBetween(parseDateOnly(startStr), parseDateOnly(endStr)).forEach(d => { map[formatDateObject(d)] = []; });
       if (!data || !data.table || !Array.isArray(data.table.rows)) return map;
-
       data.table.rows.forEach(row => {
         const cells = row.c || [];
         const facility = String(getCellValue(cells[0])).trim();
@@ -2959,11 +2965,9 @@
         const bStart = normalizeSheetTime(cells[2]);
         const bEnd = normalizeSheetTime(cells[3]);
         const status = String(getCellValue(cells[4])).trim().toUpperCase();
-
         if (facility.toLowerCase() !== facilityName.toLowerCase()) return;
         if (status !== "PENDING" && status !== "APPROVED") return;
         if (!date || !bStart || !bEnd) return;
-
         const dateKey = formatDateObject(date);
         if (map[dateKey]) map[dateKey].push({ start: bStart, end: bEnd, status });
       });
@@ -2974,9 +2978,7 @@
       if (continueButton.disabled || scheduleRows.length === 0) return;
       const modeText = bookingMode === "personal" ? "Personal use" : "KK5 College activity";
       const sortedDates = scheduleRows.map(r => r.date).sort();
-      const dateLabel = sortedDates.length === 1
-        ? sortedDates[0]
-        : `${sortedDates[0]} to ${sortedDates[sortedDates.length - 1]} (${sortedDates.length} dates)`;
+      const dateLabel = sortedDates.length === 1 ? sortedDates[0] : `${sortedDates[0]} to ${sortedDates[sortedDates.length - 1]} (${sortedDates.length} dates)`;
 
       summaryReviewText.textContent = `${modeText} · ${selectedFacility.facility} · ${dateLabel}`;
       document.getElementById("reviewMode").textContent = modeText;
@@ -3001,10 +3003,7 @@
 
       for (const row of scheduleRows) {
         const check = validateSingleRow(row);
-        if (!check.ok) {
-          toast(`${row.date}: ${check.error}`);
-          return;
-        }
+        if (!check.ok) { toast(`${row.date}: ${check.error}`); return; }
       }
 
       const emailInput = document.getElementById("email").value.trim().toLowerCase();
@@ -3019,13 +3018,8 @@
       formInputs.forEach(input => input.disabled = true);
       document.getElementById("submissionMessage").classList.add("hidden");
 
-      const dateEntries = scheduleRows.map(r => ({
-        date: r.date,
-        startTime: r.startTime,
-        endTime: r.endTime
-      }));
+      const dateEntries = scheduleRows.map(r => ({ date: r.date, startTime: r.startTime, endTime: r.endTime }));
       submittedDateSlotsCache = dateEntries;
-
       const sortedDates = dateEntries.map(d => d.date).sort();
       const modeLabelText = bookingMode === "personal" ? "Personal use" : "KK5 College activity";
       const rawPurpose = document.getElementById("purpose").value.trim();
@@ -3052,12 +3046,8 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-
         const result = await response.json();
-
-        if (!result.success) {
-          throw new Error(result.message || "Submission failed.");
-        }
+        if (!result.success) throw new Error(result.message || "Submission failed.");
 
         document.getElementById("confBookingId").textContent = result.bookingId;
         document.getElementById("confMode").textContent = modeLabelText;
@@ -3081,7 +3071,6 @@
         subMsg.textContent = "Failed: " + error.message;
         subMsg.className = "message error";
         subMsg.classList.remove("hidden");
-
         formInputs.forEach(input => input.disabled = false);
         submitButton.disabled = false;
         submitButton.textContent = "Submit booking request";
@@ -3097,14 +3086,12 @@
       }
       return parseDateOnly(cell.f || cell.v);
     }
-
     function formatDateObject(d) {
       const year = d.getFullYear();
       const month = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return year + "-" + month + "-" + day;
     }
-
     function parseDateOnly(val) {
       if (!val) return null;
       const m = String(val).match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -3133,3 +3120,4 @@
   </script>
 </body>
 </html>
+
