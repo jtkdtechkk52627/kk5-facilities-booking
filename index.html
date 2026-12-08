@@ -817,6 +817,13 @@
       font-weight: 700;
       color: var(--black);
     }
+    .field-hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
     input, select, textarea {
       width: 100%;
       border: 1px solid var(--line-strong);
@@ -845,15 +852,36 @@
       grid-template-columns: 1fr 1fr;
       gap: 18px;
     }
+    .time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
     .booking-summary {
       margin: 18px 0 0;
-      padding: 12px 16px;
+      padding: 13px 16px;
       background: var(--surface-tint);
       border: 1px solid var(--line);
       border-radius: var(--r-sm);
       color: var(--black);
       font-size: 13px;
       font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .booking-summary.invalid {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+    .booking-summary.valid {
+      background: var(--green-soft);
+      border-color: rgba(19, 111, 58, 0.25);
+      color: var(--green);
     }
 
     /* DETAILS TWO-COLUMN LAYOUT */
@@ -922,101 +950,55 @@
       color: var(--black);
     }
 
-    /* TIME SLOT GRID */
+    /* EXISTING BOOKINGS REFERENCE */
     .availability-title {
       font-size: 16px;
       font-weight: 700;
-      margin: 28px 0 4px;
+      margin: 26px 0 4px;
     }
     .availability-hint {
       font-size: 13px;
       color: var(--muted);
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      margin: 0 0 18px;
-      padding: 12px 16px;
-      background: var(--surface-tint);
-      border: 1px solid var(--line);
-      border-radius: var(--r-sm);
-      list-style: none;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .legend li { display: flex; align-items: center; gap: 7px; }
-    .legend i {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      flex: none;
-    }
-    .legend .l-sel { background: var(--red); border-color: var(--red); }
-    .legend .l-pend { background: var(--surface); border: 1.5px dashed var(--black); }
-    .legend .l-book { background: var(--surface-alt); border-color: transparent; }
-
     .day-availability-box {
       background: var(--surface-tint);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
     }
     .day-title {
       font-size: 14px;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .availability-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 10px;
-    }
-    .slot {
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--black);
-      border-radius: var(--r-sm);
-      padding: 11px 6px;
-      min-height: 46px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-weight: 600;
+    .day-free-label {
       font-size: 12px;
-      cursor: pointer;
-      transition: background-color 0.12s, border-color 0.12s, color 0.12s;
-    }
-    .slot:hover:not(:disabled) {
-      border-color: var(--black);
-      background: var(--black);
-      color: var(--surface);
-    }
-    .slot:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-    .slot.selected {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--surface);
       font-weight: 700;
+      color: var(--green);
     }
-    .slot.booked {
-      cursor: not-allowed;
-      border-color: transparent;
-      color: #8E8D88;
-      text-decoration: line-through;
-      background: rgba(17, 17, 17, 0.05);
+    .booked-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .slot.pending {
-      cursor: not-allowed;
-      border: 1px dashed var(--black);
+    .booked-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      background: rgba(17, 17, 17, 0.06);
       color: var(--black);
+    }
+    .booked-pill.pending {
       background: var(--surface);
+      border: 1px dashed var(--black);
     }
 
     /* FLOATING ACTION BAR */
@@ -1350,25 +1332,12 @@
         min-height: auto;
         padding: 18px 20px;
       }
-      .date-row, #bookingForm {
+      .date-row, .time-row, #bookingForm {
         grid-template-columns: 1fr;
         gap: 14px;
       }
-      .legend {
-        gap: 8px 14px;
-        padding: 10px 14px;
-        font-size: 11px;
-      }
       .day-availability-box {
         padding: 14px;
-      }
-      .availability-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .slot {
-        min-height: 46px;
-        font-size: 12px;
       }
       .action-bar {
         padding: 10px 12px 10px 18px;
@@ -1415,12 +1384,6 @@
       .modal-actions button, .modal-actions a.modal-link-btn {
         width: 100%;
         min-height: 48px;
-      }
-    }
-
-    @media (max-width: 359px) {
-      .availability-grid {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1581,27 +1544,34 @@
             <div class="form-group">
               <label for="endDate">End date</label>
               <input type="date" id="endDate" required>
+              <span class="field-hint">Same as start date for single-day booking</span>
+            </div>
+          </div>
+
+          <div class="time-row">
+            <div class="form-group">
+              <label for="startTime">Start time</label>
+              <input type="time" id="startTime" step="900" required>
+            </div>
+            <div class="form-group">
+              <label for="endTime">End time</label>
+              <input type="time" id="endTime" step="900" required>
+              <span id="timePolicyHint" class="field-hint">Minimum 30 minutes</span>
             </div>
           </div>
 
           <div id="bookingSummary" class="booking-summary hidden"></div>
 
           <div class="availability-section">
-            <h3 class="availability-title">Available time slots</h3>
-            <p id="availabilityHintText" class="availability-hint">30-minute intervals</p>
-            <ul class="legend" aria-label="Slot colour key">
-              <li><i></i>Available</li>
-              <li><i class="l-sel"></i>Selected</li>
-              <li><i class="l-pend"></i>Pending approval</li>
-              <li><i class="l-book"></i>Unavailable</li>
-            </ul>
+            <h3 class="availability-title">Existing bookings on selected dates</h3>
+            <p id="availabilityHintText" class="availability-hint">Pick dates above to check already-booked or pending times for this venue.</p>
             <div id="availabilityContainer"></div>
           </div>
         </div>
 
         <div class="action-bar">
           <div id="selectionLiveBanner" class="selection-live-banner" aria-live="polite">
-            <strong>Selected slots</strong><span id="liveSelectionSummaryText">None selected</span>
+            <strong>Schedule</strong><span id="liveSelectionSummaryText">Pick date &amp; time</span>
           </div>
           <button type="button" id="continueButton" class="continue-button" onclick="showDetailsForm()" disabled>Continue</button>
         </div>
@@ -1642,7 +1612,7 @@
               <div><dt>Category</dt><dd id="reviewMode">—</dd></div>
               <div><dt>Venue</dt><dd id="reviewVenue">—</dd></div>
               <div><dt>Date range</dt><dd id="reviewDates">—</dd></div>
-              <div><dt>Selected time slots</dt><dd><ul id="reviewSlotsList"></ul></dd></div>
+              <div><dt>Requested schedule</dt><dd><ul id="reviewSlotsList"></ul></dd></div>
             </dl>
           </aside>
         </div>
@@ -1663,7 +1633,7 @@
             <dt>Email</dt><dd id="confEmail"></dd>
             <dt>Organisation</dt><dd id="confOrg"></dd>
             <dt>Purpose</dt><dd id="confPurpose"></dd>
-            <dt>Slots</dt><dd><ul id="confSlotsList"></ul></dd>
+            <dt>Schedule</dt><dd><ul id="confSlotsList"></ul></dd>
           </dl>
 
           <button type="button" class="continue-button" style="width:100%" onclick="location.reload()">Make another booking</button>
@@ -1680,10 +1650,10 @@
     <div class="modal-box">
       <div>
         <h3 id="externalModalTitle">External / Non-KK5 Inquiries</h3>
-        <p class="sub">External bookings are processed via email rather than online slot selection.</p>
+        <p class="sub">External bookings are processed via email rather than online booking.</p>
       </div>
       <div class="rules-body">
-        Please include your requested venue, date, time, organisation name, and event proposal in your email.
+        Please include your requested venue, date, start &amp; end time, organisation name, and event proposal in your email.
       </div>
       <div class="email-callout">
         <a id="externalMailtoLink" href="mailto:jtk_kk5@um.edu.my?subject=KK5%20Facility%20Booking%20Inquiry%20(External%20%2F%20Non-KK5)">jtk_kk5@um.edu.my</a>
@@ -1701,7 +1671,7 @@
     <div class="modal-box">
       <div>
         <h3 id="rulesFacilityTitle">Venue guidelines</h3>
-        <p class="sub">Review and accept the terms below before selecting a date.</p>
+        <p class="sub">Review and accept the terms below before selecting a date and time.</p>
       </div>
       <div id="rulesContentBody" class="rules-body"></div>
       <label class="agree" for="agreeRulesCheckbox">
@@ -1723,7 +1693,7 @@
     const PUBLIC_SHEET_ID = "1rR-bPyZnT0jT3vkSPSRxKvmv6FfFoiuwU9Ll3tOUVRY";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRV6Oj4qyHsgyNq2gmsmAWXO2_1c0fBNRgs6JBiSU3Qv6F0afe9KafwxzrAajJHD9m/exec";
     const EXTERNAL_EMAIL = "jtk_kk5@um.edu.my";
-    const SLOT_INTERVAL = 30;
+    const MIN_DURATION_MINUTES = 30;
     const DEFAULT_MAX_HOURS_PER_DAY = 3;
 
     const JKP_PIC_CONTACTS = {
@@ -1834,8 +1804,9 @@
     let pendingFacility = null;
     let selectedStartDate = "";
     let selectedEndDate = "";
+    let selectedStartTime = "";
+    let selectedEndTime = "";
     let currentBookingsByDate = {};
-    let selectedSlotsByDate = {};
     let maintenanceMode = false;
     let submittedDateSlotsCache = [];
 
@@ -1876,6 +1847,9 @@
 
     const startDate = document.getElementById("startDate");
     const endDate = document.getElementById("endDate");
+    const startTimeInput = document.getElementById("startTime");
+    const endTimeInput = document.getElementById("endTime");
+    const timePolicyHint = document.getElementById("timePolicyHint");
     const availabilityContainer = document.getElementById("availabilityContainer");
     const bookingSummary = document.getElementById("bookingSummary");
     const liveSelectionSummaryText = document.getElementById("liveSelectionSummaryText");
@@ -2033,6 +2007,8 @@
           reason: p.reason,
           startMin: startMin,
           endMin: endMin,
+          startStr: p.startTime || "",
+          endStr: p.endTime || "",
           windowLabel: p.startTime && p.endTime ? `${p.startTime} – ${p.endTime}` : null,
           maxHoursPerDay: p.maxHoursPerDay,
           unrestrictedHours: false
@@ -2043,6 +2019,8 @@
         reason: "",
         startMin: null,
         endMin: null,
+        startStr: "",
+        endStr: "",
         windowLabel: "00:00 – 24:00 (24h)",
         maxHoursPerDay: null,
         unrestrictedHours: true
@@ -2079,7 +2057,7 @@
         topNavNoteText.textContent = "Book 1 day ahead";
         rulesList.innerHTML = `
           <li>Bookings must be submitted at least <strong>1 day ahead</strong>.</li>
-          <li>Full 24-hour slot access (<strong>00:00 – 24:00</strong>).</li>
+          <li>Full 24-hour booking window (<strong>00:00 – 24:00</strong>).</li>
           <li>Official UM email required (<code>@siswa.um.edu.my</code> or <code>@um.edu.my</code>).</li>
         `;
       }
@@ -2403,7 +2381,7 @@
         rulesHtml += `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">Facility PIC: <strong>${escapeHtml(picInfo.display)}</strong></div>`;
       }
       if (bookingMode === "college") {
-        rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>1 day ahead</strong> · 24h access</div>`;
+        rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>1 day ahead</strong> · 24h window</div>`;
       } else {
         rulesHtml += `<div style="margin-top:8px;${picInfo.display ? "" : "padding-top:12px;border-top:1px solid var(--line)"}">Advance notice: <strong>2 days ahead</strong></div>`;
       }
@@ -2472,21 +2450,16 @@
       if (bookingMode === "college") {
         selectedFacilityHours.textContent = "Operating window: 00:00 – 24:00";
         selectedFacilityLeadBadge.textContent = "Book 1+ day ahead";
+        timePolicyHint.textContent = "Minimum 30 minutes · 24h access";
       } else if (modeRule.windowLabel) {
         selectedFacilityHours.textContent = `Operating window: ${modeRule.windowLabel}`;
         selectedFacilityLeadBadge.textContent = "Book 2+ days ahead";
+        timePolicyHint.textContent = `Allowed ${modeRule.windowLabel} · Max ${modeRule.maxHoursPerDay}h/day`;
       } else {
         const hrs = facility.openingTime && facility.closingTime ? `${facility.openingTime} – ${facility.closingTime}` : "08:00 – 23:00";
         selectedFacilityHours.textContent = `Operating window: ${hrs}`;
         selectedFacilityLeadBadge.textContent = "Book 2+ days ahead";
-      }
-
-      const hintEl = document.getElementById("availabilityHintText");
-      if (bookingMode === "personal" && modeRule.maxHoursPerDay) {
-        const maxSlots = (modeRule.maxHoursPerDay * 60) / SLOT_INTERVAL;
-        hintEl.textContent = `30-minute intervals · Maximum ${maxSlots} slots (${modeRule.maxHoursPerDay} hours) per day`;
-      } else {
-        hintEl.textContent = "30-minute intervals · 24-hour college activity access";
+        timePolicyHint.textContent = `Within ${hrs} · Max ${modeRule.maxHoursPerDay || DEFAULT_MAX_HOURS_PER_DAY}h/day`;
       }
 
       resetBookingState();
@@ -2495,6 +2468,12 @@
       startDate.min = minDateStr;
       endDate.min = minDateStr;
 
+      if (bookingMode === "personal" && modeRule.startStr) {
+        startTimeInput.value = modeRule.startStr;
+        selectedStartTime = modeRule.startStr;
+      }
+
+      evaluateScheduleValidity();
       showPage(bookingPage);
     }
 
@@ -2502,18 +2481,29 @@
     function goBackToBooking() { showPage(bookingPage); }
 
     function resetBookingState() {
-      selectedStartDate = ""; selectedEndDate = "";
-      currentBookingsByDate = {}; selectedSlotsByDate = {};
-      startDate.value = ""; endDate.value = "";
+      selectedStartDate = "";
+      selectedEndDate = "";
+      selectedStartTime = "";
+      selectedEndTime = "";
+      currentBookingsByDate = {};
+      startDate.value = "";
+      endDate.value = "";
+      startTimeInput.value = "";
+      endTimeInput.value = "";
       availabilityContainer.innerHTML = "";
       bookingSummary.className = "booking-summary hidden";
-      liveSelectionSummaryText.textContent = "None selected";
+      bookingSummary.textContent = "";
+      liveSelectionSummaryText.textContent = "Pick date & time";
       continueButton.disabled = true;
     }
 
     startDate.addEventListener("change", async () => {
       const minDateStr = getMinAllowedDateString();
-      if (!startDate.value) return;
+      if (!startDate.value) {
+        selectedStartDate = "";
+        evaluateScheduleValidity();
+        return;
+      }
 
       if (startDate.value < minDateStr) {
         const leadDays = getLeadDaysForMode();
@@ -2522,39 +2512,157 @@
       }
 
       selectedStartDate = startDate.value;
-      endDate.value = selectedStartDate;
-      selectedEndDate = selectedStartDate;
+      if (!endDate.value || endDate.value < selectedStartDate) {
+        endDate.value = selectedStartDate;
+      }
+      selectedEndDate = endDate.value;
       endDate.min = selectedStartDate;
 
-      selectedSlotsByDate = {};
-      updateBookingSummary();
-      updateLiveSelectionSummary();
+      evaluateScheduleValidity();
       await loadAvailability();
     });
 
     endDate.addEventListener("change", async () => {
-      selectedEndDate = endDate.value;
-      selectedSlotsByDate = {};
-      if (!selectedStartDate || !selectedEndDate) return;
-      if (selectedEndDate < selectedStartDate) {
-        toast("End date cannot precede start date.");
-        endDate.value = selectedStartDate;
+      if (!endDate.value) {
         selectedEndDate = selectedStartDate;
+        evaluateScheduleValidity();
         return;
       }
-      updateBookingSummary();
-      updateLiveSelectionSummary();
-      await loadAvailability();
+      if (selectedStartDate && endDate.value < selectedStartDate) {
+        toast("End date cannot precede start date.");
+        endDate.value = selectedStartDate;
+      }
+      selectedEndDate = endDate.value;
+      evaluateScheduleValidity();
+      if (selectedStartDate && selectedEndDate) {
+        await loadAvailability();
+      }
     });
 
+    startTimeInput.addEventListener("input", () => {
+      selectedStartTime = startTimeInput.value;
+      evaluateScheduleValidity();
+    });
+    startTimeInput.addEventListener("change", () => {
+      selectedStartTime = startTimeInput.value;
+      evaluateScheduleValidity();
+    });
+
+    endTimeInput.addEventListener("input", () => {
+      selectedEndTime = endTimeInput.value;
+      evaluateScheduleValidity();
+    });
+    endTimeInput.addEventListener("change", () => {
+      selectedEndTime = endTimeInput.value;
+      evaluateScheduleValidity();
+    });
+
+    function evaluateScheduleValidity() {
+      if (!selectedFacility) {
+        continueButton.disabled = true;
+        return;
+      }
+
+      const sDateStr = startDate.value;
+      const eDateStr = endDate.value || sDateStr;
+      const sTimeStr = startTimeInput.value;
+      const eTimeStr = endTimeInput.value;
+
+      if (!sDateStr || !sTimeStr || !eTimeStr) {
+        bookingSummary.className = "booking-summary hidden";
+        liveSelectionSummaryText.textContent = sDateStr ? `${sDateStr} · set start & end time` : "Pick date & time";
+        continueButton.disabled = true;
+        return;
+      }
+
+      const minDateStr = getMinAllowedDateString();
+      if (sDateStr < minDateStr) {
+        const leadDays = getLeadDaysForMode();
+        setScheduleError(`Must book at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
+        return;
+      }
+
+      if (eDateStr < sDateStr) {
+        setScheduleError("End date cannot be earlier than start date.");
+        return;
+      }
+
+      const startMin = parseTimeToMinutes(sTimeStr, false);
+      const endMin = parseTimeToMinutes(eTimeStr, true);
+      if (startMin === null || endMin === null) {
+        setScheduleError("Please enter a valid start and end time.");
+        return;
+      }
+
+      if (endMin <= startMin) {
+        setScheduleError("End time must be after start time.");
+        return;
+      }
+
+      const durationMin = endMin - startMin;
+      if (durationMin < MIN_DURATION_MINUTES) {
+        setScheduleError(`Minimum booking duration is ${MIN_DURATION_MINUTES} minutes.`);
+        return;
+      }
+
+      const modeRule = getEffectiveModeRestriction(selectedFacility);
+      if (!modeRule.unrestrictedHours) {
+        const openMin = modeRule.startMin !== null ? modeRule.startMin : (parseTimeToMinutes(selectedFacility.openingTime, false) ?? 8 * 60);
+        const closeMin = modeRule.endMin !== null ? modeRule.endMin : (parseTimeToMinutes(selectedFacility.closingTime, true) ?? 23 * 60);
+
+        if (startMin < openMin || endMin > closeMin) {
+          const label = modeRule.windowLabel || `${minutesToTimeStr(openMin)} – ${minutesToTimeStr(closeMin)}`;
+          setScheduleError(`Allowed time for this booking is ${label}.`);
+          return;
+        }
+
+        if (modeRule.maxHoursPerDay && durationMin > modeRule.maxHoursPerDay * 60) {
+          setScheduleError(`Maximum ${modeRule.maxHoursPerDay} hours per day for ${selectedFacility.facility}.`);
+          return;
+        }
+      }
+
+      const dates = getDatesBetween(parseDateOnly(sDateStr), parseDateOnly(eDateStr));
+      for (const d of dates) {
+        const dKey = formatDateObject(d);
+        const dayBookings = currentBookingsByDate[dKey] || [];
+        for (const b of dayBookings) {
+          const bS = parseTimeToMinutes(b.start, false);
+          const bE = parseTimeToMinutes(b.end, true);
+          if (bS !== null && bE !== null && startMin < bE && endMin > bS) {
+            setScheduleError(`Overlaps with an existing ${b.status.toLowerCase()} booking on ${formatDateForDisplay(d)} (${b.start} – ${b.end}).`);
+            return;
+          }
+        }
+      }
+
+      const hoursText = (durationMin / 60).toFixed(durationMin % 60 === 0 ? 0 : 1);
+      const dayCount = dates.length;
+      const dateLabel = sDateStr === eDateStr ? sDateStr : `${sDateStr} to ${eDateStr} (${dayCount} days)`;
+
+      bookingSummary.className = "booking-summary valid";
+      bookingSummary.innerHTML = `<span>${escapeHtml(dateLabel)} · ${escapeHtml(sTimeStr)} – ${escapeHtml(eTimeStr)}</span><span>${hoursText}h / day</span>`;
+      liveSelectionSummaryText.textContent = `${sTimeStr} – ${eTimeStr} (${hoursText}h/day · ${dayCount}d)`;
+      continueButton.disabled = false;
+    }
+
+    function setScheduleError(msg) {
+      bookingSummary.className = "booking-summary invalid";
+      bookingSummary.textContent = msg;
+      liveSelectionSummaryText.textContent = msg;
+      continueButton.disabled = true;
+    }
+
     async function loadAvailability() {
-      availabilityContainer.innerHTML = "<div class='message loading'>Loading time slots…</div>";
+      if (!selectedStartDate || !selectedEndDate || !selectedFacility) return;
+      availabilityContainer.innerHTML = "<div class='message loading'>Checking existing bookings…</div>";
       try {
         const data = await fetchGviz("Bookings");
         currentBookingsByDate = parseBookingsForRange(data, selectedFacility.facility, selectedStartDate, selectedEndDate);
         renderAvailabilityMatrix();
+        evaluateScheduleValidity();
       } catch (err) {
-        availabilityContainer.innerHTML = "<div class='message error'>Failed to load time slots.</div>";
+        availabilityContainer.innerHTML = "<div class='message error'>Failed to check existing bookings.</div>";
       }
     }
 
@@ -2583,30 +2691,7 @@
 
     function renderAvailabilityMatrix() {
       availabilityContainer.innerHTML = "";
-      const modeRule = getEffectiveModeRestriction(selectedFacility);
-
-      let openMin;
-      let closeMin;
-
-      if (modeRule.unrestrictedHours) {
-        openMin = 0;
-        closeMin = 24 * 60;
-      } else if (modeRule.startMin !== null && modeRule.endMin !== null) {
-        openMin = modeRule.startMin;
-        closeMin = modeRule.endMin;
-      } else {
-        const sheetOpen = parseTimeToMinutes(selectedFacility.openingTime, false);
-        const sheetClose = parseTimeToMinutes(selectedFacility.closingTime, true);
-        openMin = sheetOpen !== null ? sheetOpen : 8 * 60;
-        closeMin = sheetClose !== null ? sheetClose : 23 * 60;
-      }
-
-      if (closeMin <= openMin) {
-        closeMin = 24 * 60;
-      }
-
       const dates = getDatesBetween(parseDateOnly(selectedStartDate), parseDateOnly(selectedEndDate));
-      const now = new Date();
 
       dates.forEach(dateObj => {
         const dateKey = formatDateObject(dateObj);
@@ -2617,139 +2702,46 @@
 
         const dayTitle = document.createElement("div");
         dayTitle.className = "day-title";
-        dayTitle.textContent = formatDateForDisplay(dateObj);
+        dayTitle.innerHTML = `<span>${escapeHtml(formatDateForDisplay(dateObj))}</span>` +
+          (bookings.length === 0 ? `<span class="day-free-label">No bookings yet</span>` : "");
         dayBox.appendChild(dayTitle);
 
-        const grid = document.createElement("div");
-        grid.className = "availability-grid";
-
-        for (let m = openMin; m + SLOT_INTERVAL <= closeMin; m += SLOT_INTERVAL) {
-          const slotStart = minutesToTimeStr(m);
-          const slotEnd = minutesToTimeStr(m + SLOT_INTERVAL);
-          const slot = document.createElement("button");
-          slot.type = "button";
-          slot.className = "slot";
-          slot.textContent = slotStart + " – " + slotEnd;
-
-          const outsideAllowedWindow =
-            (modeRule.startMin !== null && m < modeRule.startMin) ||
-            (modeRule.endMin !== null && (m + SLOT_INTERVAL) > modeRule.endMin);
-
-          if (outsideAllowedWindow) {
-            slot.classList.add("booked");
-            slot.disabled = true;
-            grid.appendChild(slot);
-            continue;
-          }
-
-          const slotDateTime = new Date(dateKey + "T" + slotStart + ":00");
-          if (slotDateTime < now) {
-            slot.classList.add("booked");
-            slot.disabled = true;
-            grid.appendChild(slot);
-            continue;
-          }
-
-          let slotStatus = "available";
-          for (const b of bookings) {
-            const bS = parseTimeToMinutes(b.start, false);
-            const bE = parseTimeToMinutes(b.end, true);
-            if (bS !== null && bE !== null && m < bE && m + SLOT_INTERVAL > bS) {
-              slotStatus = b.status === "APPROVED" ? "booked" : "pending";
-              break;
-            }
-          }
-
-          if (slotStatus === "booked") {
-            slot.classList.add("booked"); slot.disabled = true;
-          } else if (slotStatus === "pending") {
-            slot.classList.add("pending"); slot.disabled = true;
-          } else {
-            if (selectedSlotsByDate[dateKey] && selectedSlotsByDate[dateKey].some(s => s.start === slotStart)) {
-              slot.classList.add("selected");
-            }
-            slot.addEventListener("click", () => toggleSlot(dateKey, slotStart, slotEnd, slot));
-          }
-          grid.appendChild(slot);
+        if (bookings.length > 0) {
+          const pills = document.createElement("div");
+          pills.className = "booked-pills";
+          bookings.forEach(b => {
+            const pill = document.createElement("span");
+            pill.className = "booked-pill" + (b.status === "PENDING" ? " pending" : "");
+            pill.textContent = `${b.start} – ${b.end} (${b.status === "APPROVED" ? "Booked" : "Pending"})`;
+            pills.appendChild(pill);
+          });
+          dayBox.appendChild(pills);
         }
-        dayBox.appendChild(grid);
+
         availabilityContainer.appendChild(dayBox);
       });
     }
 
-    function toggleSlot(dateKey, startStr, endStr, slotElement) {
-      if (!selectedSlotsByDate[dateKey]) selectedSlotsByDate[dateKey] = [];
-      const idx = selectedSlotsByDate[dateKey].findIndex(s => s.start === startStr);
-      const modeRule = getEffectiveModeRestriction(selectedFacility);
+    function buildDateEntries() {
+      const sDateStr = startDate.value;
+      const eDateStr = endDate.value || sDateStr;
+      const sTimeStr = startTimeInput.value;
+      const eTimeStr = endTimeInput.value;
 
-      if (idx > -1) {
-        selectedSlotsByDate[dateKey].splice(idx, 1);
-        slotElement.classList.remove("selected");
-      } else {
-        if (modeRule.maxHoursPerDay) {
-          const maxSlotsPerDay = (modeRule.maxHoursPerDay * 60) / SLOT_INTERVAL;
-          if (selectedSlotsByDate[dateKey].length >= maxSlotsPerDay) {
-            toast(`Maximum ${modeRule.maxHoursPerDay} hours per day.`);
-            return;
-          }
-        }
-        selectedSlotsByDate[dateKey].push({ start: startStr, end: endStr });
-        slotElement.classList.add("selected");
-      }
-
-      let active = false;
-      for (const k in selectedSlotsByDate) {
-        if (selectedSlotsByDate[k] && selectedSlotsByDate[k].length > 0) {
-          active = true;
-          break;
-        }
-      }
-      continueButton.disabled = !active;
-      updateLiveSelectionSummary();
-    }
-
-    function updateLiveSelectionSummary() {
-      let totalSlots = 0;
-      for (const dateStr of Object.keys(selectedSlotsByDate)) {
-        const slots = selectedSlotsByDate[dateStr];
-        if (!slots || slots.length === 0) continue;
-        totalSlots += slots.length;
-      }
-
-      if (totalSlots === 0) {
-        liveSelectionSummaryText.textContent = "None selected";
-        return;
-      }
-
-      const totalHours = (totalSlots * SLOT_INTERVAL) / 60;
-      liveSelectionSummaryText.textContent = `${totalSlots} ${totalSlots === 1 ? "slot" : "slots"} (${totalHours}h)`;
-    }
-
-    function buildMergedDateSlots() {
-      const dateSlots = [];
-      for (const dateStr of Object.keys(selectedSlotsByDate).sort()) {
-        const slots = selectedSlotsByDate[dateStr];
-        if (!slots || slots.length === 0) continue;
-
-        const sorted = [...slots].sort((a, b) => parseTimeToMinutes(a.start, false) - parseTimeToMinutes(b.start, false));
-
-        let currentBlock = { start: sorted[0].start, end: sorted[0].end };
-        for (let i = 1; i < sorted.length; i++) {
-          if (sorted[i].start === currentBlock.end) {
-            currentBlock.end = sorted[i].end;
-          } else {
-            dateSlots.push({ date: dateStr, startTime: currentBlock.start, endTime: currentBlock.end });
-            currentBlock = { start: sorted[i].start, end: sorted[i].end };
-          }
-        }
-        dateSlots.push({ date: dateStr, startTime: currentBlock.start, endTime: currentBlock.end });
-      }
-      return dateSlots;
+      const dates = getDatesBetween(parseDateOnly(sDateStr), parseDateOnly(eDateStr));
+      return dates.map(d => ({
+        date: formatDateObject(d),
+        startTime: sTimeStr,
+        endTime: eTimeStr
+      }));
     }
 
     function showDetailsForm() {
+      if (continueButton.disabled) return;
       const modeText = bookingMode === "personal" ? "Personal use" : "KK5 College activity";
-      const dateLabel = selectedStartDate === selectedEndDate ? selectedStartDate : `${selectedStartDate} to ${selectedEndDate}`;
+      const sDateStr = startDate.value;
+      const eDateStr = endDate.value || sDateStr;
+      const dateLabel = sDateStr === eDateStr ? sDateStr : `${sDateStr} to ${eDateStr}`;
       summaryReviewText.textContent = `${modeText} · ${selectedFacility.facility} · ${dateLabel}`;
 
       document.getElementById("reviewMode").textContent = modeText;
@@ -2758,9 +2750,9 @@
 
       const reviewList = document.getElementById("reviewSlotsList");
       reviewList.innerHTML = "";
-      buildMergedDateSlots().forEach(slot => {
+      buildDateEntries().forEach(entry => {
         const li = document.createElement("li");
-        li.textContent = `${formatDateForDisplay(parseDateOnly(slot.date))} (${slot.startTime} – ${slot.endTime})`;
+        li.textContent = `${formatDateForDisplay(parseDateOnly(entry.date))} (${entry.startTime} – ${entry.endTime})`;
         reviewList.appendChild(li);
       });
 
@@ -2772,8 +2764,13 @@
       if (submitButton.disabled) return;
       if (!bookingForm.reportValidity()) return;
 
+      const sDateStr = startDate.value;
+      const eDateStr = endDate.value || sDateStr;
+      const sTimeStr = startTimeInput.value;
+      const eTimeStr = endTimeInput.value;
+
       const minDateStr = getMinAllowedDateString();
-      if (selectedStartDate < minDateStr) {
+      if (sDateStr < minDateStr) {
         const leadDays = getLeadDaysForMode();
         toast(`Must book at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
         return;
@@ -2791,8 +2788,8 @@
       formInputs.forEach(input => input.disabled = true);
       document.getElementById("submissionMessage").classList.add("hidden");
 
-      const dateSlots = buildMergedDateSlots();
-      submittedDateSlotsCache = dateSlots;
+      const dateEntries = buildDateEntries();
+      submittedDateSlotsCache = dateEntries;
 
       const modeLabelText = bookingMode === "personal" ? "Personal use" : "KK5 College activity";
       const rawPurpose = document.getElementById("purpose").value.trim();
@@ -2800,7 +2797,12 @@
       const payload = {
         action: "submitBooking",
         bookingType: bookingMode,
-        dateSlots: dateSlots,
+        startDate: sDateStr,
+        endDate: eDateStr,
+        startTime: sTimeStr,
+        endTime: eTimeStr,
+        dates: dateEntries.map(d => d.date),
+        dateSlots: dateEntries,
         facility: selectedFacility.facility,
         purpose: `[${modeLabelText}] ${rawPurpose}`,
         bookerName: document.getElementById("bookerName").value.trim(),
@@ -2833,9 +2835,9 @@
 
         const slotsList = document.getElementById("confSlotsList");
         slotsList.innerHTML = "";
-        submittedDateSlotsCache.forEach(slot => {
+        submittedDateSlotsCache.forEach(entry => {
           const li = document.createElement("li");
-          li.textContent = formatDateForDisplay(parseDateOnly(slot.date)) + ", " + slot.startTime + " – " + slot.endTime;
+          li.textContent = formatDateForDisplay(parseDateOnly(entry.date)) + ", " + entry.startTime + " – " + entry.endTime;
           slotsList.appendChild(li);
         });
 
@@ -2894,12 +2896,6 @@
       return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
     }
     function formatDateForDisplay(d) { return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
-    function updateBookingSummary() {
-      bookingSummary.className = "booking-summary";
-      bookingSummary.textContent = selectedStartDate === selectedEndDate
-        ? `Selected date: ${selectedStartDate}`
-        : `Selected range: ${selectedStartDate} to ${selectedEndDate}`;
-    }
   </script>
 </body>
 </html>
