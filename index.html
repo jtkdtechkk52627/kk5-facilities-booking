@@ -847,17 +847,230 @@
     }
     input:disabled, textarea:disabled { background: var(--surface-alt); color: var(--muted); }
 
-    .date-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+    /* REDESIGNED SCHEDULE BUILDER */
+    .builder-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 18px;
+      margin-bottom: 20px;
     }
-    .time-row {
+    .builder-top-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 18px;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
     }
+    .builder-top-row .form-group label {
+      margin-bottom: 6px;
+    }
+    .builder-top-row input {
+      background: var(--surface);
+      height: 46px;
+      font-size: 14px;
+    }
+    .add-date-btn {
+      height: 46px;
+      padding: 0 18px;
+      border: none;
+      border-radius: var(--r-sm);
+      background: var(--black);
+      color: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, transform 0.12s;
+    }
+    .add-date-btn:hover {
+      background: var(--red);
+    }
+    .add-date-btn:active {
+      transform: scale(0.98);
+    }
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .preset-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      margin-right: 2px;
+    }
+    .preset-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--black);
+      border-radius: var(--r-pill);
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+    .preset-chip:hover {
+      border-color: var(--black);
+      background: var(--black);
+      color: var(--surface);
+    }
+
+    .schedule-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 12px;
+    }
+    .schedule-list-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .copy-all-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-tint);
+      color: var(--black);
+      border-radius: var(--r-pill);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .copy-all-btn:hover:not(:disabled) {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .copy-all-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .schedule-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .schedule-row-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .schedule-row-card.has-error {
+      border-color: var(--red);
+      background: #FFFDFC;
+    }
+    .schedule-row-main {
+      display: grid;
+      grid-template-columns: minmax(150px, 1.2fr) 1fr 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .schedule-date-badge {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .schedule-date-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .schedule-row-card input[type="time"] {
+      height: 40px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-family: var(--font-mono);
+      background: var(--surface-tint);
+    }
+    .row-duration-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-alt);
+      color: var(--black);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .row-remove-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+      color: var(--muted);
+      border-radius: var(--r-pill);
+      height: 36px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .row-remove-btn:hover {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+    .row-error-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .row-bookings-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .booked-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--r-sm);
+      background: rgba(17, 17, 17, 0.06);
+      color: var(--black);
+    }
+    .booked-pill.pending {
+      background: var(--surface-tint);
+      border: 1px dashed var(--black);
+    }
+    .row-free-tag {
+      font-weight: 700;
+      color: var(--green);
+    }
+    .empty-schedule-box {
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r-md);
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-tint);
+    }
+
     .booking-summary {
       margin: 18px 0 0;
       padding: 13px 16px;
@@ -948,57 +1161,6 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--black);
-    }
-
-    /* EXISTING BOOKINGS REFERENCE */
-    .availability-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 26px 0 4px;
-    }
-    .availability-hint {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-    .day-availability-box {
-      background: var(--surface-tint);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 16px 18px;
-      margin-bottom: 14px;
-    }
-    .day-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .day-free-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green);
-    }
-    .booked-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .booked-pill {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--r-sm);
-      background: rgba(17, 17, 17, 0.06);
-      color: var(--black);
-    }
-    .booked-pill.pending {
-      background: var(--surface);
-      border: 1px dashed var(--black);
     }
 
     /* FLOATING ACTION BAR */
@@ -1275,6 +1437,18 @@
       .details-layout {
         grid-template-columns: 1fr;
       }
+      .builder-top-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .builder-top-row .add-date-btn {
+        grid-column: 1 / -1;
+      }
+      .schedule-row-main {
+        grid-template-columns: 1fr 1fr;
+      }
+      .schedule-row-main .schedule-date-cell {
+        grid-column: 1 / -1;
+      }
       .nav-org, .nav-divider {
         display: none;
       }
@@ -1332,12 +1506,14 @@
         min-height: auto;
         padding: 18px 20px;
       }
-      .date-row, .time-row, #bookingForm {
+      .builder-top-row,
+      .schedule-row-main,
+      #bookingForm {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 12px;
       }
-      .day-availability-box {
-        padding: 14px;
+      #bookingForm {
+        gap: 14px;
       }
       .action-bar {
         padding: 10px 12px 10px 18px;
@@ -1523,7 +1699,7 @@
         <div id="facilityGrid"></div>
       </section>
 
-      <!-- DATE AND TIME SELECTION -->
+      <!-- DATE AND TIME SELECTION (REDESIGNED PER-DATE SCHEDULE BUILDER) -->
       <section id="bookingPage" class="page">
         <button type="button" class="back-button" onclick="goBackToFacilities()">← Back to venues</button>
         <div class="facility-header">
@@ -1536,42 +1712,43 @@
         </div>
 
         <div class="booking-panel">
-          <div class="date-row">
-            <div class="form-group">
-              <label for="startDate">Start date</label>
-              <input type="date" id="startDate" required>
+          <div class="builder-card">
+            <div class="builder-top-row">
+              <div class="form-group" style="margin:0">
+                <label for="pickerDate">Date</label>
+                <input type="date" id="pickerDate">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label for="pickerStart">Start time</label>
+                <input type="time" id="pickerStart" step="900">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label for="pickerEnd">End time</label>
+                <input type="time" id="pickerEnd" step="900">
+              </div>
+              <button type="button" class="add-date-btn" onclick="addScheduleDate()">+ Add date</button>
             </div>
-            <div class="form-group">
-              <label for="endDate">End date</label>
-              <input type="date" id="endDate" required>
-              <span class="field-hint">Same as start date for single-day booking</span>
+            <div class="preset-strip" id="presetStrip">
+              <span class="preset-label">Quick times:</span>
+              <button type="button" class="preset-chip" onclick="applyPresetTimes('19:00', '21:00')">19:00 – 21:00 (2h)</button>
+              <button type="button" class="preset-chip" onclick="applyPresetTimes('19:00', '22:00')">19:00 – 22:00 (3h)</button>
+              <button type="button" class="preset-chip" onclick="applyPresetTimes('20:00', '22:00')">20:00 – 22:00 (2h)</button>
+              <span id="timePolicyHint" class="field-hint" style="margin:0 0 0 auto"></span>
             </div>
           </div>
 
-          <div class="time-row">
-            <div class="form-group">
-              <label for="startTime">Start time</label>
-              <input type="time" id="startTime" step="900" required>
-            </div>
-            <div class="form-group">
-              <label for="endTime">End time</label>
-              <input type="time" id="endTime" step="900" required>
-              <span id="timePolicyHint" class="field-hint">Minimum 30 minutes</span>
-            </div>
+          <div class="schedule-list-header">
+            <h3>Scheduled dates &amp; times</h3>
+            <button type="button" id="applyFirstToAllBtn" class="copy-all-btn" onclick="applyFirstRowTimesToAll()" disabled>Use first date's time for all</button>
           </div>
 
+          <div id="scheduleEntriesContainer" class="schedule-entries"></div>
           <div id="bookingSummary" class="booking-summary hidden"></div>
-
-          <div class="availability-section">
-            <h3 class="availability-title">Existing bookings on selected dates</h3>
-            <p id="availabilityHintText" class="availability-hint">Pick dates above to check already-booked or pending times for this venue.</p>
-            <div id="availabilityContainer"></div>
-          </div>
         </div>
 
         <div class="action-bar">
           <div id="selectionLiveBanner" class="selection-live-banner" aria-live="polite">
-            <strong>Schedule</strong><span id="liveSelectionSummaryText">Pick date &amp; time</span>
+            <strong>Schedule</strong><span id="liveSelectionSummaryText">No dates added</span>
           </div>
           <button type="button" id="continueButton" class="continue-button" onclick="showDetailsForm()" disabled>Continue</button>
         </div>
@@ -1612,7 +1789,7 @@
               <div><dt>Category</dt><dd id="reviewMode">—</dd></div>
               <div><dt>Venue</dt><dd id="reviewVenue">—</dd></div>
               <div><dt>Date range</dt><dd id="reviewDates">—</dd></div>
-              <div><dt>Requested schedule</dt><dd><ul id="reviewSlotsList"></ul></dd></div>
+              <div><dt>Scheduled dates &amp; times</dt><dd><ul id="reviewSlotsList"></ul></dd></div>
             </dl>
           </aside>
         </div>
@@ -1653,7 +1830,7 @@
         <p class="sub">External bookings are processed via email rather than online booking.</p>
       </div>
       <div class="rules-body">
-        Please include your requested venue, date, start &amp; end time, organisation name, and event proposal in your email.
+        Please include your requested venue, dates, start &amp; end times, organisation name, and event proposal in your email.
       </div>
       <div class="email-callout">
         <a id="externalMailtoLink" href="mailto:jtk_kk5@um.edu.my?subject=KK5%20Facility%20Booking%20Inquiry%20(External%20%2F%20Non-KK5)">jtk_kk5@um.edu.my</a>
@@ -1671,7 +1848,7 @@
     <div class="modal-box">
       <div>
         <h3 id="rulesFacilityTitle">Venue guidelines</h3>
-        <p class="sub">Review and accept the terms below before selecting a date and time.</p>
+        <p class="sub">Review and accept the terms below before building your schedule.</p>
       </div>
       <div id="rulesContentBody" class="rules-body"></div>
       <label class="agree" for="agreeRulesCheckbox">
@@ -1802,11 +1979,9 @@
     let facilities = [];
     let selectedFacility = null;
     let pendingFacility = null;
-    let selectedStartDate = "";
-    let selectedEndDate = "";
-    let selectedStartTime = "";
-    let selectedEndTime = "";
-    let currentBookingsByDate = {};
+    // Array of { date: "YYYY-MM-DD", startTime: "HH:MM", endTime: "HH:MM" }
+    let scheduleRows = [];
+    let bookingsByDateCache = {};
     let maintenanceMode = false;
     let submittedDateSlotsCache = [];
 
@@ -1845,12 +2020,12 @@
     const selectedFacilityPic = document.getElementById("selectedFacilityPic");
     const selectedFacilityLeadBadge = document.getElementById("selectedFacilityLeadBadge");
 
-    const startDate = document.getElementById("startDate");
-    const endDate = document.getElementById("endDate");
-    const startTimeInput = document.getElementById("startTime");
-    const endTimeInput = document.getElementById("endTime");
+    const pickerDateInput = document.getElementById("pickerDate");
+    const pickerStartInput = document.getElementById("pickerStart");
+    const pickerEndInput = document.getElementById("pickerEnd");
     const timePolicyHint = document.getElementById("timePolicyHint");
-    const availabilityContainer = document.getElementById("availabilityContainer");
+    const applyFirstToAllBtn = document.getElementById("applyFirstToAllBtn");
+    const scheduleEntriesContainer = document.getElementById("scheduleEntriesContainer");
     const bookingSummary = document.getElementById("bookingSummary");
     const liveSelectionSummaryText = document.getElementById("liveSelectionSummaryText");
     const continueButton = document.getElementById("continueButton");
@@ -2450,7 +2625,7 @@
       if (bookingMode === "college") {
         selectedFacilityHours.textContent = "Operating window: 00:00 – 24:00";
         selectedFacilityLeadBadge.textContent = "Book 1+ day ahead";
-        timePolicyHint.textContent = "Minimum 30 minutes · 24h access";
+        timePolicyHint.textContent = "Min 30m · 24h access";
       } else if (modeRule.windowLabel) {
         selectedFacilityHours.textContent = `Operating window: ${modeRule.windowLabel}`;
         selectedFacilityLeadBadge.textContent = "Book 2+ days ahead";
@@ -2465,14 +2640,14 @@
       resetBookingState();
 
       const minDateStr = getMinAllowedDateString();
-      startDate.min = minDateStr;
-      endDate.min = minDateStr;
+      pickerDateInput.min = minDateStr;
+      pickerDateInput.value = minDateStr;
 
       if (bookingMode === "personal" && modeRule.startStr) {
-        startTimeInput.value = modeRule.startStr;
-        selectedStartTime = modeRule.startStr;
+        pickerStartInput.value = modeRule.startStr;
       }
 
+      renderScheduleRows();
       evaluateScheduleValidity();
       showPage(bookingPage);
     }
@@ -2481,128 +2656,120 @@
     function goBackToBooking() { showPage(bookingPage); }
 
     function resetBookingState() {
-      selectedStartDate = "";
-      selectedEndDate = "";
-      selectedStartTime = "";
-      selectedEndTime = "";
-      currentBookingsByDate = {};
-      startDate.value = "";
-      endDate.value = "";
-      startTimeInput.value = "";
-      endTimeInput.value = "";
-      availabilityContainer.innerHTML = "";
+      scheduleRows = [];
+      bookingsByDateCache = {};
+      pickerDateInput.value = "";
+      pickerStartInput.value = "";
+      pickerEndInput.value = "";
+      scheduleEntriesContainer.innerHTML = "";
       bookingSummary.className = "booking-summary hidden";
       bookingSummary.textContent = "";
-      liveSelectionSummaryText.textContent = "Pick date & time";
+      liveSelectionSummaryText.textContent = "No dates added";
+      applyFirstToAllBtn.disabled = true;
       continueButton.disabled = true;
     }
 
-    startDate.addEventListener("change", async () => {
+    function applyPresetTimes(startStr, endStr) {
+      pickerStartInput.value = startStr;
+      pickerEndInput.value = endStr;
+      if (scheduleRows.length === 1) {
+        updateRowTime(0, "startTime", startStr);
+        updateRowTime(0, "endTime", endStr);
+      }
+    }
+
+    async function addScheduleDate() {
+      if (!selectedFacility) return;
       const minDateStr = getMinAllowedDateString();
-      if (!startDate.value) {
-        selectedStartDate = "";
-        evaluateScheduleValidity();
+      const dateVal = pickerDateInput.value;
+
+      if (!dateVal) {
+        toast("Please select a date first.");
         return;
       }
-
-      if (startDate.value < minDateStr) {
+      if (dateVal < minDateStr) {
         const leadDays = getLeadDaysForMode();
         toast(`Must book at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
-        startDate.value = minDateStr;
-      }
-
-      selectedStartDate = startDate.value;
-      if (!endDate.value || endDate.value < selectedStartDate) {
-        endDate.value = selectedStartDate;
-      }
-      selectedEndDate = endDate.value;
-      endDate.min = selectedStartDate;
-
-      evaluateScheduleValidity();
-      await loadAvailability();
-    });
-
-    endDate.addEventListener("change", async () => {
-      if (!endDate.value) {
-        selectedEndDate = selectedStartDate;
-        evaluateScheduleValidity();
+        pickerDateInput.value = minDateStr;
         return;
       }
-      if (selectedStartDate && endDate.value < selectedStartDate) {
-        toast("End date cannot precede start date.");
-        endDate.value = selectedStartDate;
-      }
-      selectedEndDate = endDate.value;
-      evaluateScheduleValidity();
-      if (selectedStartDate && selectedEndDate) {
-        await loadAvailability();
-      }
-    });
-
-    startTimeInput.addEventListener("input", () => {
-      selectedStartTime = startTimeInput.value;
-      evaluateScheduleValidity();
-    });
-    startTimeInput.addEventListener("change", () => {
-      selectedStartTime = startTimeInput.value;
-      evaluateScheduleValidity();
-    });
-
-    endTimeInput.addEventListener("input", () => {
-      selectedEndTime = endTimeInput.value;
-      evaluateScheduleValidity();
-    });
-    endTimeInput.addEventListener("change", () => {
-      selectedEndTime = endTimeInput.value;
-      evaluateScheduleValidity();
-    });
-
-    function evaluateScheduleValidity() {
-      if (!selectedFacility) {
-        continueButton.disabled = true;
+      if (scheduleRows.some(r => r.date === dateVal)) {
+        toast(`${dateVal} is already in your schedule below.`);
         return;
       }
 
-      const sDateStr = startDate.value;
-      const eDateStr = endDate.value || sDateStr;
-      const sTimeStr = startTimeInput.value;
-      const eTimeStr = endTimeInput.value;
+      const modeRule = getEffectiveModeRestriction(selectedFacility);
+      const defaultStart = pickerStartInput.value || modeRule.startStr || "19:00";
+      const defaultEnd = pickerEndInput.value || "";
 
-      if (!sDateStr || !sTimeStr || !eTimeStr) {
-        bookingSummary.className = "booking-summary hidden";
-        liveSelectionSummaryText.textContent = sDateStr ? `${sDateStr} · set start & end time` : "Pick date & time";
-        continueButton.disabled = true;
+      scheduleRows.push({
+        date: dateVal,
+        startTime: defaultStart,
+        endTime: defaultEnd
+      });
+      scheduleRows.sort((a, b) => a.date.localeCompare(b.date));
+
+      // Advance pickerDate to next day for fast multi-day entry
+      const nextDay = parseDateOnly(dateVal);
+      nextDay.setDate(nextDay.getDate() + 1);
+      pickerDateInput.value = formatDateObject(nextDay);
+
+      renderScheduleRows();
+      evaluateScheduleValidity();
+      await ensureBookingsLoadedForDates(scheduleRows.map(r => r.date));
+    }
+
+    function removeScheduleRow(index) {
+      scheduleRows.splice(index, 1);
+      renderScheduleRows();
+      evaluateScheduleValidity();
+    }
+
+    function updateRowTime(index, field, val) {
+      if (!scheduleRows[index]) return;
+      scheduleRows[index][field] = val;
+      renderScheduleRows();
+      evaluateScheduleValidity();
+    }
+
+    function applyFirstRowTimesToAll() {
+      if (scheduleRows.length < 2) return;
+      const first = scheduleRows[0];
+      if (!first.startTime || !first.endTime) {
+        toast("Set start and end time on the first date first.");
         return;
       }
+      for (let i = 1; i < scheduleRows.length; i++) {
+        scheduleRows[i].startTime = first.startTime;
+        scheduleRows[i].endTime = first.endTime;
+      }
+      renderScheduleRows();
+      evaluateScheduleValidity();
+      toast(`Applied ${first.startTime} – ${first.endTime} to all ${scheduleRows.length} dates.`);
+    }
 
+    function validateSingleRow(row) {
       const minDateStr = getMinAllowedDateString();
-      if (sDateStr < minDateStr) {
+      if (!row.date || row.date < minDateStr) {
         const leadDays = getLeadDaysForMode();
-        setScheduleError(`Must book at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
-        return;
+        return { ok: false, error: `Must be at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`, durationMin: 0 };
+      }
+      if (!row.startTime || !row.endTime) {
+        return { ok: false, error: "Select both start and end time.", durationMin: 0 };
       }
 
-      if (eDateStr < sDateStr) {
-        setScheduleError("End date cannot be earlier than start date.");
-        return;
-      }
-
-      const startMin = parseTimeToMinutes(sTimeStr, false);
-      const endMin = parseTimeToMinutes(eTimeStr, true);
+      const startMin = parseTimeToMinutes(row.startTime, false);
+      const endMin = parseTimeToMinutes(row.endTime, true);
       if (startMin === null || endMin === null) {
-        setScheduleError("Please enter a valid start and end time.");
-        return;
+        return { ok: false, error: "Invalid time value.", durationMin: 0 };
       }
-
       if (endMin <= startMin) {
-        setScheduleError("End time must be after start time.");
-        return;
+        return { ok: false, error: "End time must be after start time.", durationMin: 0 };
       }
 
       const durationMin = endMin - startMin;
       if (durationMin < MIN_DURATION_MINUTES) {
-        setScheduleError(`Minimum booking duration is ${MIN_DURATION_MINUTES} minutes.`);
-        return;
+        return { ok: false, error: `Minimum duration is ${MIN_DURATION_MINUTES} minutes.`, durationMin: 0 };
       }
 
       const modeRule = getEffectiveModeRestriction(selectedFacility);
@@ -2612,57 +2779,171 @@
 
         if (startMin < openMin || endMin > closeMin) {
           const label = modeRule.windowLabel || `${minutesToTimeStr(openMin)} – ${minutesToTimeStr(closeMin)}`;
-          setScheduleError(`Allowed time for this booking is ${label}.`);
-          return;
+          return { ok: false, error: `Outside allowed window (${label}).`, durationMin };
         }
 
         if (modeRule.maxHoursPerDay && durationMin > modeRule.maxHoursPerDay * 60) {
-          setScheduleError(`Maximum ${modeRule.maxHoursPerDay} hours per day for ${selectedFacility.facility}.`);
-          return;
+          return { ok: false, error: `Exceeds max ${modeRule.maxHoursPerDay}h/day limit.`, durationMin };
         }
       }
 
-      const dates = getDatesBetween(parseDateOnly(sDateStr), parseDateOnly(eDateStr));
-      for (const d of dates) {
-        const dKey = formatDateObject(d);
-        const dayBookings = currentBookingsByDate[dKey] || [];
-        for (const b of dayBookings) {
-          const bS = parseTimeToMinutes(b.start, false);
-          const bE = parseTimeToMinutes(b.end, true);
-          if (bS !== null && bE !== null && startMin < bE && endMin > bS) {
-            setScheduleError(`Overlaps with an existing ${b.status.toLowerCase()} booking on ${formatDateForDisplay(d)} (${b.start} – ${b.end}).`);
-            return;
-          }
+      const dayBookings = bookingsByDateCache[row.date] || [];
+      for (const b of dayBookings) {
+        const bS = parseTimeToMinutes(b.start, false);
+        const bE = parseTimeToMinutes(b.end, true);
+        if (bS !== null && bE !== null && startMin < bE && endMin > bS) {
+          return { ok: false, error: `Overlaps ${b.status.toLowerCase()} booking (${b.start} – ${b.end}).`, durationMin };
         }
       }
 
-      const hoursText = (durationMin / 60).toFixed(durationMin % 60 === 0 ? 0 : 1);
-      const dayCount = dates.length;
-      const dateLabel = sDateStr === eDateStr ? sDateStr : `${sDateStr} to ${eDateStr} (${dayCount} days)`;
+      return { ok: true, error: "", durationMin };
+    }
+
+    function renderScheduleRows() {
+      applyFirstToAllBtn.disabled = scheduleRows.length < 2;
+
+      if (scheduleRows.length === 0) {
+        scheduleEntriesContainer.innerHTML = `
+          <div class="empty-schedule-box">
+            No dates added yet. Pick a date and time above and click <strong>+ Add date</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      scheduleEntriesContainer.innerHTML = "";
+      scheduleRows.forEach((row, idx) => {
+        const check = validateSingleRow(row);
+        const dateObj = parseDateOnly(row.date);
+        const bookings = bookingsByDateCache[row.date] || [];
+
+        const card = document.createElement("div");
+        card.className = "schedule-row-card" + (check.ok ? "" : " has-error");
+
+        const main = document.createElement("div");
+        main.className = "schedule-row-main";
+
+        const dateCell = document.createElement("div");
+        dateCell.className = "schedule-date-cell";
+        dateCell.innerHTML = `<span class="schedule-date-badge">${escapeHtml(formatDateForDisplay(dateObj))}</span><span class="schedule-date-sub">${escapeHtml(row.date)}</span>`;
+
+        const startInput = document.createElement("input");
+        startInput.type = "time";
+        startInput.step = "900";
+        startInput.value = row.startTime;
+        startInput.setAttribute("aria-label", `Start time for ${row.date}`);
+        startInput.addEventListener("change", e => updateRowTime(idx, "startTime", e.target.value));
+
+        const endInput = document.createElement("input");
+        endInput.type = "time";
+        endInput.step = "900";
+        endInput.value = row.endTime;
+        endInput.setAttribute("aria-label", `End time for ${row.date}`);
+        endInput.addEventListener("change", e => updateRowTime(idx, "endTime", e.target.value));
+
+        const durPill = document.createElement("span");
+        durPill.className = "row-duration-pill";
+        if (check.durationMin > 0) {
+          const hrs = check.durationMin / 60;
+          durPill.textContent = `${Number.isInteger(hrs) ? hrs : hrs.toFixed(1)}h`;
+        } else {
+          durPill.textContent = "—";
+        }
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "row-remove-btn";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => removeScheduleRow(idx));
+
+        main.appendChild(dateCell);
+        main.appendChild(startInput);
+        main.appendChild(endInput);
+        main.appendChild(durPill);
+        main.appendChild(removeBtn);
+        card.appendChild(main);
+
+        if (!check.ok && check.error) {
+          const errDiv = document.createElement("div");
+          errDiv.className = "row-error-text";
+          errDiv.textContent = check.error;
+          card.appendChild(errDiv);
+        }
+
+        const bookingsLine = document.createElement("div");
+        bookingsLine.className = "row-bookings-line";
+        if (bookings.length === 0) {
+          bookingsLine.innerHTML = `<span>Existing:</span> <span class="row-free-tag">No bookings yet</span>`;
+        } else {
+          bookingsLine.innerHTML = `<span>Existing:</span>`;
+          bookings.forEach(b => {
+            const pill = document.createElement("span");
+            pill.className = "booked-pill" + (b.status === "PENDING" ? " pending" : "");
+            pill.textContent = `${b.start} – ${b.end} (${b.status === "APPROVED" ? "Booked" : "Pending"})`;
+            bookingsLine.appendChild(pill);
+          });
+        }
+        card.appendChild(bookingsLine);
+
+        scheduleEntriesContainer.appendChild(card);
+      });
+    }
+
+    function evaluateScheduleValidity() {
+      if (!selectedFacility || scheduleRows.length === 0) {
+        bookingSummary.className = "booking-summary hidden";
+        bookingSummary.textContent = "";
+        liveSelectionSummaryText.textContent = "No dates added";
+        continueButton.disabled = true;
+        return;
+      }
+
+      let totalMinutes = 0;
+      let firstError = "";
+
+      for (const row of scheduleRows) {
+        const check = validateSingleRow(row);
+        if (!check.ok && !firstError) {
+          firstError = `${row.date}: ${check.error}`;
+        }
+        totalMinutes += check.durationMin;
+      }
+
+      if (firstError) {
+        bookingSummary.className = "booking-summary invalid";
+        bookingSummary.textContent = firstError;
+        liveSelectionSummaryText.textContent = firstError;
+        continueButton.disabled = true;
+        return;
+      }
+
+      const totalHours = totalMinutes / 60;
+      const hoursLabel = Number.isInteger(totalHours) ? totalHours : totalHours.toFixed(1);
+      const dayLabel = `${scheduleRows.length} ${scheduleRows.length === 1 ? "day" : "days"}`;
 
       bookingSummary.className = "booking-summary valid";
-      bookingSummary.innerHTML = `<span>${escapeHtml(dateLabel)} · ${escapeHtml(sTimeStr)} – ${escapeHtml(eTimeStr)}</span><span>${hoursText}h / day</span>`;
-      liveSelectionSummaryText.textContent = `${sTimeStr} – ${eTimeStr} (${hoursText}h/day · ${dayCount}d)`;
+      bookingSummary.innerHTML = `<span>${escapeHtml(dayLabel)} scheduled with custom times</span><span>${hoursLabel}h total</span>`;
+      liveSelectionSummaryText.textContent = `${dayLabel} · ${hoursLabel}h total`;
       continueButton.disabled = false;
     }
 
-    function setScheduleError(msg) {
-      bookingSummary.className = "booking-summary invalid";
-      bookingSummary.textContent = msg;
-      liveSelectionSummaryText.textContent = msg;
-      continueButton.disabled = true;
-    }
+    async function ensureBookingsLoadedForDates(datesArr) {
+      if (!selectedFacility || !datesArr || datesArr.length === 0) return;
+      const missing = datesArr.filter(d => !Object.prototype.hasOwnProperty.call(bookingsByDateCache, d));
+      if (missing.length === 0) return;
 
-    async function loadAvailability() {
-      if (!selectedStartDate || !selectedEndDate || !selectedFacility) return;
-      availabilityContainer.innerHTML = "<div class='message loading'>Checking existing bookings…</div>";
+      const sorted = [...missing].sort();
+      const rangeStart = sorted[0];
+      const rangeEnd = sorted[sorted.length - 1];
+
       try {
         const data = await fetchGviz("Bookings");
-        currentBookingsByDate = parseBookingsForRange(data, selectedFacility.facility, selectedStartDate, selectedEndDate);
-        renderAvailabilityMatrix();
+        const parsed = parseBookingsForRange(data, selectedFacility.facility, rangeStart, rangeEnd);
+        Object.assign(bookingsByDateCache, parsed);
+        renderScheduleRows();
         evaluateScheduleValidity();
       } catch (err) {
-        availabilityContainer.innerHTML = "<div class='message error'>Failed to check existing bookings.</div>";
+        console.error("Failed to load bookings for schedule rows:", err);
       }
     }
 
@@ -2689,68 +2970,22 @@
       return map;
     }
 
-    function renderAvailabilityMatrix() {
-      availabilityContainer.innerHTML = "";
-      const dates = getDatesBetween(parseDateOnly(selectedStartDate), parseDateOnly(selectedEndDate));
-
-      dates.forEach(dateObj => {
-        const dateKey = formatDateObject(dateObj);
-        const bookings = currentBookingsByDate[dateKey] || [];
-
-        const dayBox = document.createElement("div");
-        dayBox.className = "day-availability-box";
-
-        const dayTitle = document.createElement("div");
-        dayTitle.className = "day-title";
-        dayTitle.innerHTML = `<span>${escapeHtml(formatDateForDisplay(dateObj))}</span>` +
-          (bookings.length === 0 ? `<span class="day-free-label">No bookings yet</span>` : "");
-        dayBox.appendChild(dayTitle);
-
-        if (bookings.length > 0) {
-          const pills = document.createElement("div");
-          pills.className = "booked-pills";
-          bookings.forEach(b => {
-            const pill = document.createElement("span");
-            pill.className = "booked-pill" + (b.status === "PENDING" ? " pending" : "");
-            pill.textContent = `${b.start} – ${b.end} (${b.status === "APPROVED" ? "Booked" : "Pending"})`;
-            pills.appendChild(pill);
-          });
-          dayBox.appendChild(pills);
-        }
-
-        availabilityContainer.appendChild(dayBox);
-      });
-    }
-
-    function buildDateEntries() {
-      const sDateStr = startDate.value;
-      const eDateStr = endDate.value || sDateStr;
-      const sTimeStr = startTimeInput.value;
-      const eTimeStr = endTimeInput.value;
-
-      const dates = getDatesBetween(parseDateOnly(sDateStr), parseDateOnly(eDateStr));
-      return dates.map(d => ({
-        date: formatDateObject(d),
-        startTime: sTimeStr,
-        endTime: eTimeStr
-      }));
-    }
-
     function showDetailsForm() {
-      if (continueButton.disabled) return;
+      if (continueButton.disabled || scheduleRows.length === 0) return;
       const modeText = bookingMode === "personal" ? "Personal use" : "KK5 College activity";
-      const sDateStr = startDate.value;
-      const eDateStr = endDate.value || sDateStr;
-      const dateLabel = sDateStr === eDateStr ? sDateStr : `${sDateStr} to ${eDateStr}`;
-      summaryReviewText.textContent = `${modeText} · ${selectedFacility.facility} · ${dateLabel}`;
+      const sortedDates = scheduleRows.map(r => r.date).sort();
+      const dateLabel = sortedDates.length === 1
+        ? sortedDates[0]
+        : `${sortedDates[0]} to ${sortedDates[sortedDates.length - 1]} (${sortedDates.length} dates)`;
 
+      summaryReviewText.textContent = `${modeText} · ${selectedFacility.facility} · ${dateLabel}`;
       document.getElementById("reviewMode").textContent = modeText;
       document.getElementById("reviewVenue").textContent = selectedFacility.facility;
       document.getElementById("reviewDates").textContent = dateLabel;
 
       const reviewList = document.getElementById("reviewSlotsList");
       reviewList.innerHTML = "";
-      buildDateEntries().forEach(entry => {
+      scheduleRows.forEach(entry => {
         const li = document.createElement("li");
         li.textContent = `${formatDateForDisplay(parseDateOnly(entry.date))} (${entry.startTime} – ${entry.endTime})`;
         reviewList.appendChild(li);
@@ -2761,19 +2996,15 @@
 
     async function submitBooking(event) {
       event.preventDefault();
-      if (submitButton.disabled) return;
+      if (submitButton.disabled || scheduleRows.length === 0) return;
       if (!bookingForm.reportValidity()) return;
 
-      const sDateStr = startDate.value;
-      const eDateStr = endDate.value || sDateStr;
-      const sTimeStr = startTimeInput.value;
-      const eTimeStr = endTimeInput.value;
-
-      const minDateStr = getMinAllowedDateString();
-      if (sDateStr < minDateStr) {
-        const leadDays = getLeadDaysForMode();
-        toast(`Must book at least ${leadDays} ${leadDays === 1 ? "day" : "days"} ahead.`);
-        return;
+      for (const row of scheduleRows) {
+        const check = validateSingleRow(row);
+        if (!check.ok) {
+          toast(`${row.date}: ${check.error}`);
+          return;
+        }
       }
 
       const emailInput = document.getElementById("email").value.trim().toLowerCase();
@@ -2788,20 +3019,23 @@
       formInputs.forEach(input => input.disabled = true);
       document.getElementById("submissionMessage").classList.add("hidden");
 
-      const dateEntries = buildDateEntries();
+      const dateEntries = scheduleRows.map(r => ({
+        date: r.date,
+        startTime: r.startTime,
+        endTime: r.endTime
+      }));
       submittedDateSlotsCache = dateEntries;
 
+      const sortedDates = dateEntries.map(d => d.date).sort();
       const modeLabelText = bookingMode === "personal" ? "Personal use" : "KK5 College activity";
       const rawPurpose = document.getElementById("purpose").value.trim();
 
       const payload = {
         action: "submitBooking",
         bookingType: bookingMode,
-        startDate: sDateStr,
-        endDate: eDateStr,
-        startTime: sTimeStr,
-        endTime: eTimeStr,
-        dates: dateEntries.map(d => d.date),
+        startDate: sortedDates[0],
+        endDate: sortedDates[sortedDates.length - 1],
+        dates: sortedDates,
         dateSlots: dateEntries,
         facility: selectedFacility.facility,
         purpose: `[${modeLabelText}] ${rawPurpose}`,
